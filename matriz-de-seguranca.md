@@ -12,7 +12,7 @@ Cada linha deve receber status, responsável, evidência, data da revisão e aç
 
 ## Quais seções se aplicam
 
-As seções A a J valem para toda plataforma. As demais são ligadas pela arquitetura escolhida ([Framework, seção 3.11](https://github.com/mathpr9-code/framework-plataformas/blob/main/docs/05-canvas-e-seguranca-por-decisao.md)):
+As seções A a J valem para toda plataforma. As demais são ligadas pela arquitetura escolhida ([Framework, seção 3.11](https://github.com/mathpr9-code/framework-plataformas/blob/main/docs/partes/06-canvas-e-seguranca-por-decisao.md)):
 
 | Se a plataforma tem | Seção obrigatória |
 | --- | --- |
@@ -449,7 +449,7 @@ Os prazos de incidente vêm da Resolução CD/ANPD nº 15/2024. O texto no DOU b
 
 ## R. Testes ofensivos internos
 
-Obrigatória antes do primeiro deploy público e a cada mudança de autenticação, autorização, API, domínio ou storage. Ferramentas e regras na [seção 11.2 do Framework](https://github.com/mathpr9-code/framework-plataformas/blob/main/docs/10-testes-e-gate.md).
+Obrigatória antes do primeiro deploy público e a cada mudança de autenticação, autorização, API, domínio ou storage. Ferramentas e regras na [seção 11.2 do Framework](https://github.com/mathpr9-code/framework-plataformas/blob/main/docs/partes/11-testes-e-gate.md).
 
 | Controle | Como verificar / evidência | Prioridade |
 | --- | --- | --- |

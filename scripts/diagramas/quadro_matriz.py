@@ -25,10 +25,10 @@ RED = "#b91c1c"
 
 CICLO = [
     ("1 · Desenhar", "Etapa 0: canvas, fronteiras de confiança, modelo de ameaças, classificação de dados"),
-    ("2 · Ativar seções", "A a J sempre; K, M, N, O, P, Q, R e S conforme a arquitetura escolhida"),
+    ("2 · Ativar seções", "A a J sempre; K, M, N, O, P, Q, R e S conforme a arquitetura; T na primeira revisão ou reavaliação"),
     ("3 · Construir com os P0", "Cada fase traz os controles dela; nada fica para uma auditoria no fim"),
     ("4 · Provar", "Testes ofensivos em staging; evidência sanitizada por controle"),
-    ("5 · Revisão assinada", "Sessão separada da construção; P0 não conforme bloqueia o release"),
+    ("5 · Revisão assinada", "Sessão separada da construção, no modelo da seção L; P0 não conforme bloqueia o release"),
     ("6 · Operar e reavaliar", "Logs, alertas, incidente e reavaliação a cada mudança de permissão ou dado"),
 ]
 
@@ -91,6 +91,13 @@ FAIXAS = [
     ("Pipeline", "#334155",
      "A cada push: gitleaks (segredos, inclusive no histórico) · Semgrep (SAST) · auditoria de dependências e Trivy · SBOM com Syft · "
      "a cada release: ZAP baseline em staging e a suíte de erros inteira · nada publica com a suíte vermelha"),
+    ("Na plataforma", "#047857",
+     "docs/seguranca/ no repositório privado: matriz.md, modelo-de-ameacas.md, inventário de segredos, agentes de desenvolvimento, "
+     "evidencias/ e revisoes/ · copiados de modelos/ num commit fixo · cada controle com ID estável (A-02, D-03, S-04, T-01) · "
+     "cada teste com ID SEC-<controle>-<nnn> · nada da plataforma real entra neste repositório público"),
+    ("Revisão inicial (T)", "#7c2d12",
+     "T-01 a T-17: escopo, inventário pelo código, Server Actions, senhas, SQLi, exposição em respostas, cookies, rate limit, headers, "
+     "autorização, XSS e CSRF, lógica de negócio, criptografia e pós-quântica, logs, regressão · o visto no DevTools é hipótese a provar, não conformidade"),
     ("Prioridade", "#c2410c",
      "P0 bloqueia a publicação · P1 corrigido antes do release ou mitigação aceita por escrito · P2 plano com responsável e prazo · P3 melhoria contextual"),
     ("Evidência", "#334155",

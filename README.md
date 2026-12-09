@@ -30,7 +30,7 @@ A matriz nasceu do trabalho com clientes: cada controle entrou porque um projeto
 A segurança não é uma auditoria antes do deploy. Ela começa no desenho e acompanha cada fase:
 
 1. **Desenhar.** Na Etapa 0 do [Framework de Plataformas](https://github.com/mathpr9-code/framework-plataformas): canvas, fronteiras de confiança, modelo de ameaças e classificação dos dados.
-2. **Ativar as seções.** A a J valem sempre. As demais entram pela arquitetura: IA ativa K, fila ativa M, mais de um serviço ativa N, cache ou importação ativa O, dado pessoal ativa P, painel admin ativa Q, deploy público ativa R, fluxo que muda estado ativa S.
+2. **Ativar as seções.** A a J valem sempre. As demais entram pela arquitetura: IA ativa K, fila ativa M, mais de um serviço ativa N, cache ou importação ativa O, dado pessoal ativa P, painel admin ativa Q, deploy público ativa R, fluxo que muda estado ativa S. A primeira revisão de uma plataforma, ou uma reavaliação com pendências, ativa T.
 3. **Construir com os P0.** Cada fase traz os controles dela: o banco nasce com RLS, a API nasce negando por padrão, a chave nasce no cofre.
 4. **Provar.** Os testes da seção 3 rodam em staging, com contas e dados fictícios. Cada controle ganha um registro de evidência (seção 7).
 5. **Revisão assinada.** Em sessão separada da construção, sem o agente de código que escreveu o projeto. P0 não conforme bloqueia o release.
