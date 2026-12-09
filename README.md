@@ -2,11 +2,11 @@
 
 **Como protejo e provo a segurança de cada plataforma que construo.** A arquitetura escolhida ativa as seções da matriz. Cada controle diz o que testar, com qual ferramenta, o que conta como aprovado e que evidência fica guardada. Nada vai para produção sem a revisão assinada.
 
-> **In English.** The security matrix I apply to every web platform and AI agent I build. The chosen architecture switches on the sections that apply. For each layer a request goes through (browser, edge, identity, APIs and server actions, business rules, data, async services, AI agents), the matrix states the attacks, the required controls and how each control is proven: the tool (Burp Suite with Repeater, Intruder and Autorize, ZAP, Gobuster, sqlmap, Semgrep, gitleaks, pgTAP, TestSprite, promptfoo, garak, OpenSSL 3.5), the pass condition and the evidence kept. It adds a cryptographic inventory with a post-quantum migration plan, a CI pipeline and a signed review gate, and maps to OWASP Top 10:2025, OWASP API Top 10, OWASP LLM and Agentic Top 10 2026, OWASP MCP Top 10, NIST FIPS 203–205 and Brazil's LGPD.
+> **In English.** The security matrix I apply to every web platform and AI agent I build. The chosen architecture switches on the sections that apply. For each layer a request goes through (browser, edge, identity, APIs and server actions, business rules, data, async services, AI agents), the matrix states the attacks, the required controls and how each control is proven: the tool (Burp Suite with Repeater, Intruder and Autorize, ZAP, Gobuster, sqlmap, Semgrep, gitleaks, pgTAP, TestSprite, promptfoo, garak, OpenSSL 3.5), the pass condition and the evidence kept. It adds a cryptographic inventory with a post-quantum migration plan, a CI pipeline and a signed review gate, and maps to OWASP Top 10:2025, OWASP API Top 10, OWASP LLM and Agentic Top 10 2026, OWASP MCP Top 10, NIST FIPS 203–205 and Brazil's LGPD. Each platform copies ready-to-fill templates into its own private repository (the matrix with a stable ID per control, a threat model, an evidence record and the signed review), and a first-review plan (section T) turns what was only observed, such as a request seen in DevTools, into verifiable actions.
 
 A matriz nasceu do trabalho com clientes: cada controle entrou porque um projeto real precisou dele, e ela muda quando o cenário muda, como aconteceu com a criptografia pós-quântica.
 
-**Autor:** Matheus Pereira Ribeiro · revisão de 03/12/2026 · licença [CC BY 4.0](LICENSE)
+**Autor:** Matheus Pereira Ribeiro · revisão de 09/12/2026 · licença [CC BY 4.0](LICENSE)
 
 ---
 
@@ -223,5 +223,9 @@ coisas e o caso da suíte de erros (`SEC-D-03-001`). O framework de plataformas 
 | [framework-chatbot](https://github.com/mathpr9-code/framework-chatbot) | Chatbots de WhatsApp em que toda decisão é código testável (porte P) |
 | [framework-plataformas](https://github.com/mathpr9-code/framework-plataformas) | Como planejo, construo e opero plataformas |
 | matriz-seguranca | Esta matriz, usada pelos três |
+
+---
+
+**Autor:** Matheus Pereira Ribeiro · [LinkedIn](https://www.linkedin.com/in/matheuspereiraribeiro) · [GitHub](https://github.com/mathpr9-code)
 
 Licença [CC BY 4.0](LICENSE): pode copiar, adaptar e usar, inclusive comercialmente, desde que dê o crédito a Matheus Pereira Ribeiro, indique o link deste repositório e diga se fez alterações. A matriz organiza controles técnicos e não substitui orientação jurídica.
