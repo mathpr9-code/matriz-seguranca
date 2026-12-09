@@ -171,13 +171,13 @@ A migração pós-quântica começa por saber o que se usa:
 Cada controle fecha com um registro assim, sem token, senha, cookie ou dado real:
 
 ```
-Controle:   D · BOLA/IDOR (P0)
+Controle:   D-03 · BOLA/IDOR (P0)
 Ambiente:   staging · build a1b2c3d
 Teste:      Burp + Autorize, sessão do tenant A refeita com o token do B, 42 requisições
 Resultado:  42 de 42 negadas (403/404); nenhuma linha alterada no banco
 Evidência:  export do Autorize sanitizado + consulta de conferência no banco
 Status:     Conforme · 03/12/2026 · revisor: Matheus
-Regressão:  caso SEC-D-001 na suíte de erros
+Regressão:  caso SEC-D-03-001 na suíte de erros
 ```
 
 "Está implementado" sem teste não conta. E observação não é conformidade: cabeçalho presente, mensagem na tela ou TLS 1.3 não provam nada sozinhos.
@@ -196,11 +196,22 @@ Regressão:  caso SEC-D-001 na suíte de erros
 ## 9. Como usar este repositório
 
 ```
+AGENTS.md                                 regras para agentes de código (o CLAUDE.md importa)
 matriz-de-seguranca.md                    a matriz completa: seções A a T, controles, prioridades e mapa OWASP
+modelos/matriz-da-plataforma.md           a matriz para preencher, com um ID por controle (A-01, D-03, S-07)
+modelos/revisao.md                        a revisão assinada (seção L)
+modelos/evidencia.md                      o registro de evidência (seção 7)
+modelos/modelo-de-ameacas.md              o modelo de ameaças (controle A-02)
 diagramas/quadro-matriz.excalidraw.json   o quadro (fonte)
 diagramas/quadro-matriz.png               prévia do quadro
+scripts/gerar_modelo.py                   gera o modelo da matriz a partir da matriz completa
 scripts/diagramas/                        gerador do quadro
 ```
+
+**Em cada plataforma:** os modelos vão para `docs/seguranca/` do repositório da plataforma, que é privado:
+`matriz.md` (a matriz preenchida, só com as seções ativadas), `modelo-de-ameacas.md`, `evidencias/` (um
+registro por controle testado) e `revisoes/` (uma revisão assinada por gate). O ID do controle liga as quatro
+coisas e o caso da suíte de erros (`SEC-D-03-001`). O framework de plataformas diz em que passo cada um nasce.
 
 **Cobertura:** OWASP Top 10:2025, API Security Top 10:2023, LLM Top 10 2026, Agentic Top 10 2026, MCP Top 10, ASVS, WSTG, NIST FIPS 203 a 205, LGPD e Resolução CD/ANPD nº 15/2024. A matriz diz onde cada item de cada lista é tratado.
 
