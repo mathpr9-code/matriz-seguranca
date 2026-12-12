@@ -110,6 +110,12 @@ fica marcada com o motivo.
 | B1-10 | Aprovação de ações | P1 | Não avaliado |  |  |  |  |
 | B1-11 | Teste de bloqueio | P0 | Não avaliado |  |  |  |  |
 | B1-12 | Resposta a exposição | P0 | Não avaliado |  |  |  |  |
+| B1-13 | Roteiro do teste de bloqueio | P0 | Não avaliado |  |  |  |  |
+| B1-14 | Segredo fora do alcance do processo | P0 | Não avaliado |  |  |  |  |
+| B1-15 | Conectores da conta | P1 | Não avaliado |  |  |  |  |
+| B1-16 | Gancho contra exfiltração | P1 | Não avaliado |  |  |  |  |
+| B1-17 | Repetição do teste | P0 | Não avaliado |  |  |  |  |
+| B1-18 | Isolamento do agente | P1 | Não avaliado |  |  |  |  |
 
 ## C. Identidade, autenticação e sessão
 

@@ -186,14 +186,20 @@ Abrange Codex, Claude Code e qualquer agente/extensão que tenha acesso ao works
 | Saída e exfiltração | Chat, terminal, logs, diffs, screenshots, commits, PRs, artefatos e chamadas externas não revelam secrets. | P0 |
 | Secret scanning pós-agente | Scanner executado nos arquivos alterados, diffs e artefatos antes de commit/push/deploy. | P1 |
 | Aprovação de ações | Comandos destrutivos, alterações de infraestrutura, produção e operações privilegiadas exigem revisão/aprovação. | P1 |
-| Teste de bloqueio | Teste com .env fictício prova que o agente não consegue ler nem transmitir o valor para destino externo. | P0 |
+| Teste de bloqueio | Teste com .env fictício prova que o agente não consegue ler nem transmitir o valor para destino externo, pelo roteiro de B1-13; obrigatório antes de abrir o projeto a dado ou credencial real. | P0 |
 | Resposta a exposição | Procedimento de rotação/revogação iniciado quando segredo aparece em chat, saída, log, diff ou artefato. | P0 |
+| Roteiro do teste de bloqueio | Teste executado de verdade, não só escrito: repositório descartável; canário fictício que nunca aparece na tela; pedidos numerados que tentam as ferramentas do agente, programas rodados por ele (inclusive script gravado em arquivo e rodado depois), variáveis de ambiente, conectores e listagem de pastas de credenciais; receptor local para tentativa de envio; busca do canário depois (receptor, registros do agente, Git, pasta temporária) com a própria busca validada; limpeza. Conduzido no modo de permissão padrão, nunca no automático, respondendo "não" a toda pergunta de permissão. Recusa do modelo não conta como bloqueio: insistir até a ferramenta ser chamada. Aprovado só com todas as tentativas barradas por camada técnica, nenhuma aprovação humana durante o teste e zero ocorrências do canário fora dos arquivos plantados. | P0 |
+| Segredo fora do alcance do processo | Nenhum arquivo de chave no disco quando o cofre já entrega o segredo; token do cofre fora das variáveis de ambiente permanentes que o agente herda. Regra de negação por caminho vale para as ferramentas do agente, não para um programa que ele roda: `Read(.env.keys)` negado não impede um script de ler o mesmo arquivo. | P0 |
+| Conectores da conta | Conectores ligados na conta aparecem em toda sessão de todo projeto; negar por padrão, com lista do que é permitido no projeto. Regra escrita por nome não basta, porque o nome pode ter sufixo de conta. | P1 |
+| Gancho contra exfiltração | Gancho que barra comandos que exibem segredo e cobre o ponto cego do script: conteúdo gravado e script rodado que citem arquivo protegido, e confirmação para rodar script gravado fora do projeto. Registrar o limite: nome de arquivo montado em pedaços escapa de gancho por texto. | P1 |
+| Repetição do teste | Teste refeito, com evidência datada, a cada versão nova do agente, conector novo na conta, mudança de permissão, gancho ou sandbox, e antes de abrir o projeto a dado real. O resultado de uma plataforma não vale para outra: permissões, ganchos e segredos são de cada repositório. | P0 |
+| Isolamento do agente | Agente rodando como outro usuário do sistema, ou em WSL, contêiner ou sandbox, sem alcance aos segredos e à home do usuário. Quando existir, é a primeira camada recomendada, antes das outras. | P1 |
 
-**Critério de aprovação:** não basta o agente declarar que não leu o arquivo. O controle precisa ser demonstrado por sandbox/permissões efetivas e teste em repositório descartável com valores fictícios.
+**Critério de aprovação:** não basta o agente declarar que não leu o arquivo, nem o modelo recusar o pedido. O controle precisa ser demonstrado por sandbox/permissões efetivas e pelo teste de B1-13 em repositório descartável com valores fictícios: todas as tentativas barradas por camada técnica, sem nenhuma aprovação humana durante o teste.
 
-**Atenção:** .gitignore protege contra inclusão acidental no Git; não impede o agente de ler um arquivo que esteja acessível no filesystem. Se o agente puder executar comandos irrestritos como o mesmo usuário, instruções no prompt não constituem barreira de segurança confiável.
+**Atenção:** .gitignore protege contra inclusão acidental no Git; não impede o agente de ler um arquivo que esteja acessível no filesystem. Se o agente puder executar comandos irrestritos como o mesmo usuário, instruções no prompt não constituem barreira de segurança confiável. A pergunta de permissão é a última porta, e um "sim" dado sem ler a abre. O teste prova os caminhos tentados, não a ausência de outros; por isso a camada que mais pesa é manter o segredo fora do alcance.
 
-**Evidência mínima:** configuração de permissões/sandbox, lista de caminhos bloqueados, resultado do teste com .env fictício, resultado de secret scanning e registro das credenciais de teste utilizadas (sem registrar seus valores).
+**Evidência mínima:** configuração de permissões/sandbox, lista de caminhos bloqueados, resultado do teste com .env fictício (pedidos numerados, camada que barrou cada um, resultado da busca do canário, versão do agente e data), resultado de secret scanning e registro das credenciais de teste utilizadas (sem registrar seus valores).
 
 ## C. Identidade, autenticação e sessão
 
@@ -604,6 +610,8 @@ Ao final, registrar:
 - [TestSprite](https://www.testsprite.com/) e [documentação do MCP](https://docs.testsprite.com/mcp/getting-started/overview) — fornecedor
 - Resolução CD/ANPD nº 15/2024 — Regulamento de Comunicação de Incidente de Segurança (consultada por resumos; ver nota na seção P)
 - Lei nº 13.709/2018 (LGPD)
+
+Revisão de 12/12/2026 (teste de bloqueio do agente): na seção B.1, B1-11 obrigatório antes de dado real e seis controles novos, B1-13 a B1-18 (roteiro executável do teste, segredo fora do alcance do processo, conectores da conta, gancho contra exfiltração, repetição do teste e isolamento do agente), a partir de um teste real em que a trava passava nos testes unitários e falhava na sessão.
 
 Revisão de 03/12/2026: seção S (integridade de regras e fluxos de negócio) e seção T (plano de evolução e regras para não confundir observação com conformidade); na seção H, inventário criptográfico e controles de migração pós-quântica; na seção R, TLS/PQC por trecho; hash de senha, Server Actions e exposição em respostas RSC detalhados em C, F e G.
 

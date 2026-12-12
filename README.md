@@ -6,7 +6,7 @@
 
 A matriz nasceu do trabalho com clientes: cada controle entrou porque um projeto real precisou dele, e ela muda quando o cenário muda, como aconteceu com a criptografia pós-quântica.
 
-**Autor:** Matheus Pereira Ribeiro · revisão de 09/12/2026 · licença [CC BY 4.0](LICENSE)
+**Autor:** Matheus Pereira Ribeiro · revisão de 12/12/2026 · licença [CC BY 4.0](LICENSE)
 
 ---
 
