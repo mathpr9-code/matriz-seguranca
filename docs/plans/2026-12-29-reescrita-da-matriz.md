@@ -134,6 +134,5 @@ Ajustes menores, cada um com referência:
 
 ## O que não entra neste plano
 
-- Laboratório no Kali: plano próprio, depois desta reescrita; os roteiros de ataque da seção R são o seu roteiro.
-- Regeneração das plataformas próprias: planos nos repositórios de cada plataforma.
-- Plataforma de monitoramento: projeto à parte.
+- Aplicação da Matriz a uma plataforma: fica no repositório privado de cada uma.
+- Plataforma de monitoramento: projeto à parte; a Matriz só define o que cada plataforma emite.

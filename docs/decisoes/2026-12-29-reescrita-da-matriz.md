@@ -10,6 +10,6 @@
 4. **Seção E** passa a se chamar "Banco de dados (Postgres)". O que é específico de provedor vira nota; os IDs não mudam.
 5. **Não se aplica.** Os 51 candidatos (WebRTC, LDAP, SAML, memória não gerenciada, requisitos do provedor de identidade) entram na Matriz como "não se aplica, com motivo", não como omissão.
 6. **Monitoramento.** Cada teste da seção R tem alerta correspondente na seção J; ataque que passa sem alerta reprova o controle. A plataforma de monitoramento é projeto à parte; a Matriz define o que cada plataforma emite.
-7. **Ordem do trabalho.** (1) reescrever a Matriz; (2) atualizar Notion, README, modelo e quadro no mesmo dia; (3) laboratório no Kali com os roteiros de ataque; (4) regenerar as plataformas próprias com a Matriz nova, incluindo resíduo de no-code e testes automáticos. O laboratório e as regenerações têm planos próprios.
+7. **Escopo.** A Matriz é documento genérico: não cita plataforma, projeto nem etapa de trabalho de nenhuma plataforma. Cada etapa da reescrita fecha com modelo, quadro, README e Notion atualizados no mesmo dia. O que uma plataforma faz com a Matriz fica no repositório privado dela.
 
 **Fora desta decisão.** Toda afirmação sobre ferramenta, lei ou produto que entrar na Matriz vem de fonte oficial consultada na hora, com link na seção Referências.
