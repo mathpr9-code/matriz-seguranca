@@ -47,6 +47,7 @@ fica marcada com o motivo.
 | R · Testes ofensivos internos | <sim / não> | Obrigatória quando há deploy público, ou mudança de autenticação, API, domínio ou storage |
 | S · Integridade de regras e fluxos de negócio | <sim / não> | Obrigatória quando há fluxo de negócio que muda estado, dinheiro, estoque, reserva, permissão ou aprovação |
 | U · Tokens, OAuth e identidade federada | <sim / não> | Obrigatória quando há JWT, login com provedor externo (OAuth/OIDC), API consumida por terceiro com token, ou a plataforma é provedor de identidade |
+| V · Redes e protocolos | Sim | Vale para toda plataforma |
 | T · Plano de evolução da revisão | <sim / não> | Primeira revisão ou reavaliação com pendências |
 
 ## A. Governança e desenho seguro
@@ -442,6 +443,7 @@ fica marcada com o motivo.
 | R-20 | Banco: políticas, funções e armazenamento | P0 | Não avaliado |  |  |  |  |
 | R-21 | Criptografia: hash, cifra e TLS | P0 | Não avaliado |  |  |  |  |
 | R-22 | Detecção: cada teste nomeia seu alerta | P1 | Não avaliado |  |  |  |  |
+| R-23 | Rede e protocolos | P0 | Não avaliado |  |  |  |  |
 
 ## S. Integridade de regras e fluxos de negócio
 
@@ -486,6 +488,25 @@ fica marcada com o motivo.
 | U-19 | Credencial de máquina | P1 | Não avaliado |  |  |  |  |
 | U-20 | Código, redirecionamento e grants | P0 quando a plataforma é o provedor; P1 como conferência | Não avaliado |  |  |  |  |
 | U-21 | Refresh, clientes, escopos e consentimento | P0 quando a plataforma é o provedor; P1 como conferência | Não avaliado |  |  |  |  |
+
+## V. Redes e protocolos
+
+| ID | Controle | Prioridade | Status | Responsável | Evidência | Data | Ação corretiva |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| V-01 | Inventário de portas e serviços | P0 | Não avaliado |  |  |  |  |
+| V-02 | Protocolo sem cifra proibido | P0 | Não avaliado |  |  |  |  |
+| V-03 | SSH | P0 | Não avaliado |  |  |  |  |
+| V-04 | Banco, cache, fila e painel sem porta pública | P0 | Não avaliado |  |  |  |  |
+| V-05 | DNS: zona, registros órfãos e autoridade | P1 | Não avaliado |  |  |  |  |
+| V-06 | E-mail do domínio | P1 | Não avaliado |  |  |  |  |
+| V-07 | Origem escondida atrás da borda | P1 | Não avaliado |  |  |  |  |
+| V-08 | Firewall como código | P1 | Não avaliado |  |  |  |  |
+| V-09 | Saída controlada | P2 | Não avaliado |  |  |  |  |
+| V-10 | Relógio sincronizado | P2 | Não avaliado |  |  |  |  |
+| V-11 | Rede interna segmentada | P1 | Não avaliado |  |  |  |  |
+| V-12 | Protocolos de rede corporativa | P1 | Não avaliado |  |  |  |  |
+| V-13 | Captura de tráfego em laboratório | P2 | Não avaliado |  |  |  |  |
+| V-14 | Serviço de terceiro na rede | P2 | Não avaliado |  |  |  |  |
 
 ## T. Plano de evolução da revisão (se ativada)
 

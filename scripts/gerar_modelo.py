@@ -18,7 +18,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 MATRIZ = RAIZ / "matriz-de-seguranca.md"
 MODELO = RAIZ / "modelos" / "matriz-da-plataforma.md"
 
-SEMPRE = {"A", "B", "B.1", "C", "D", "E", "F", "G", "H", "I", "J"}
+SEMPRE = {"A", "B", "B.1", "C", "D", "E", "F", "G", "H", "I", "J", "V"}
 QUANDO = {
     "K": "a plataforma tem IA",
     "M": "há fila, jobs ou agendador",

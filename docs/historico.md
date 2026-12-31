@@ -7,3 +7,4 @@
 - 31/12/2026: etapa 4 da reescrita: seção E vira "Banco de dados (Postgres)", genérica, com provedor em nota; seis linhas com critério, dez controles novos (E-14 a E-23), um teste na seção R; modelo, quadro e README regenerados.
 - 31/12/2026: etapa 5 da reescrita: seção H com cinco linhas reescritas (TLS, hash de senha como regra única com parâmetros da OWASP, dados sensíveis, repouso, chaves), nove controles novos (H-16 a H-24), um teste na seção R; modelo, quadro e README regenerados.
 - 31/12/2026: etapa 6 da reescrita: seção J com três linhas reescritas (catálogo de eventos, alertas por classe de ataque, integridade), oito controles novos (J-10 a J-17, inclusive iscas e "ataque sem alerta reprova"), um teste de detecção na seção R; modelo, quadro e README regenerados.
+- 31/12/2026: etapa 7 da reescrita: seção nova V (Redes e protocolos), 14 controles, válida para toda plataforma; um teste de rede na seção R; modelo, quadro, README e AGENTS.md atualizados.
