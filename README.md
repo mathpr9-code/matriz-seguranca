@@ -71,9 +71,11 @@ Regra para todos os testes: só no que é meu ou com autorização escrita, em s
 | Teste | Ferramenta | Passa quando |
 | --- | --- | --- |
 | Armazenamento de senha | Revisão do schema ou da configuração do provedor | Argon2id (ou bcrypt em legado) com salt único; nenhuma coluna de senha reversível |
-| Fixação e fim de sessão | Burp: token antes e depois do login; token reusado após logout e após expirar | O token muda no login; reuso depois de logout ou expiração → 401 |
-| Força bruta e enumeração | Burp Intruder em conta de teste | Bloqueio aplicado no servidor; mesma mensagem e tempo parecido para conta que existe e que não existe |
-| MFA e painel admin | Rota administrativa chamada sem o segundo fator | Negada; acesso de suporte exige motivo e fica no log |
+| Política de senha | Cadastro e troca com senhas de teste | 8 caracteres mínimo, 64 aceitos, sem regra de composição; senha vazada e nome do produto recusados; colar permitido |
+| Fixação e fim de sessão | Burp: token antes e depois do login; cookie copiado para outro navegador; reuso após logout, expiração ociosa, expiração absoluta e troca de senha | O token muda no login; o cookie copiado morre em cada um dos quatro casos → 401; cookie `__Host-`, `Secure`, `HttpOnly`, `SameSite` |
+| Força bruta e enumeração | Burp Intruder em conta de teste, no login, cadastro, reset e reenvio de confirmação | Bloqueio por conta e por IP aplicado no servidor, sem travar conta alheia; mesma mensagem, mesmo código HTTP e tempo parecido para conta que existe e que não existe |
+| Código de uso único | Repeater no código de 6 dígitos: reuso, após 10 minutos, de outro pedido; Intruder no espaço de códigos | Os três recusados; limite de tentativas dispara antes de 1% do espaço |
+| MFA, reset e painel admin | Rota administrativa sem o segundo fator; reset de senha em conta com MFA | Negada; o reset pede o fator; acesso de suporte exige motivo e fica no log |
 
 ### 3.4 API e Server Actions · seções F e D
 

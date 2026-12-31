@@ -2,7 +2,7 @@
 
 Quadro de aplicação da Matriz de Segurança: o ciclo da revisão em cima, uma coluna por
 camada da plataforma (o caminho de uma requisição) e as faixas transversais embaixo.
-Versão de 03/12/2026.
+Versão de 31/12/2026.
 
     python scripts/diagramas/quadro_matriz.py
     rsvg-convert -z 2 /tmp/quadro-matriz.svg -o diagramas/quadro-matriz.png
@@ -45,10 +45,10 @@ COLUNAS = [
       "TLS e acordo de chaves registrados por trecho"],
      "Gobuster: .env, .git, backup, admin → 404 · ZAP baseline: headers · Intruder: 429 no limite · openssl 3.5 por trecho: grupo, versão, cifra"),
     ("Identidade", "#4f46e5", "C · Q",
-     ["Credential stuffing", "Sequestro de sessão", "Enumeração de contas", "Abuso de acesso de suporte"],
-     ["Hash Argon2id com salt único", "MFA em perfil privilegiado", "Rotação, expiração e revogação de sessão",
-      "Rate limit aplicado no servidor"],
-     "Schema/provedor: Argon2id com salt · Burp: token muda no login, morre no logout · Intruder: mesma resposta e tempo p/ conta que existe ou não"),
+     ["Credential stuffing", "Sequestro de sessão", "Enumeração de contas", "Reset que contorna o MFA"],
+     ["Política de senha e senha vazada barrada", "MFA em perfil privilegiado, passkey para admin",
+      "Tempo ocioso e absoluto; logout mata no servidor", "Limite por conta e por IP; código de uso único preso ao pedido"],
+     "Schema/provedor: Argon2id com salt · Burp: token muda no login, morre no logout e na troca de senha · Intruder: mesma resposta e tempo p/ conta que existe ou não · código reusado ou vencido → recusado"),
     ("API e Server Actions", "#7c3aed", "F · D",
      ["IDOR / BOLA", "BFLA", "Mass assignment", "SSRF"],
      ["Toda Action é endpoint: sessão, tenant e schema no servidor", "Allowlist de campos",
@@ -123,7 +123,7 @@ def chip(x, y, label, color):
 # ---------- título ----------
 b.text(X0, 16, "Matriz de Segurança — como aplico em cada plataforma", 28, INK, bold=True)
 b.text(X0, 57, "A arquitetura escolhida ativa as seções. Cada controle tem como verificar, evidência e prioridade. "
-       "Nada vai para produção sem a revisão assinada. Versão de 03/12/2026", 15, MUTED)
+       "Nada vai para produção sem a revisão assinada. Versão de 31/12/2026", 15, MUTED)
 
 # ---------- ciclo ----------
 cy = 96

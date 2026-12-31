@@ -123,14 +123,28 @@ fica marcada com o motivo.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | C-01 | Autenticação server-side | P0 | Não avaliado |  |  |  |  |
 | C-02 | Autorização server-side | P0 | Não avaliado |  |  |  |  |
-| C-03 | Login e recuperação | P1 | Não avaliado |  |  |  |  |
-| C-04 | MFA/passkeys | P1 | Não avaliado |  |  |  |  |
+| C-03 | Login e caminhos de autenticação | P1 | Não avaliado |  |  |  |  |
+| C-04 | MFA/passkeys | P0 para perfil privilegiado; P1 nos demais | Não avaliado |  |  |  |  |
 | C-05 | Hash de senha | P0 | Não avaliado |  |  |  |  |
 | C-06 | Cookies | P1 | Não avaliado |  |  |  |  |
 | C-07 | Ciclo de sessão | P1 | Não avaliado |  |  |  |  |
 | C-08 | "Lembrar-me" | P1 | Não avaliado |  |  |  |  |
-| C-09 | Proteção de tentativas | P1 | Não avaliado |  |  |  |  |
-| C-10 | Reautenticação | P2 | Não avaliado |  |  |  |  |
+| C-09 | Proteção de tentativas | P0 | Não avaliado |  |  |  |  |
+| C-10 | Reautenticação | P1 | Não avaliado |  |  |  |  |
+| C-11 | Política de senha | P1 | Não avaliado |  |  |  |  |
+| C-12 | Senha vazada e palavras do contexto | P1 | Não avaliado |  |  |  |  |
+| C-13 | Troca de credencial | P1 | Não avaliado |  |  |  |  |
+| C-14 | Recuperação de senha | P1 | Não avaliado |  |  |  |  |
+| C-15 | Código de uso único | P1 | Não avaliado |  |  |  |  |
+| C-16 | Fatores fracos | P1 | Não avaliado |  |  |  |  |
+| C-17 | Sem conta padrão | P0 | Não avaliado |  |  |  |  |
+| C-18 | Verificação no cadastro | P1 | Não avaliado |  |  |  |  |
+| C-19 | Token de sessão | P0 | Não avaliado |  |  |  |  |
+| C-20 | Encerramento de sessões | P1 | Não avaliado |  |  |  |  |
+| C-21 | Sessões simultâneas | P2 | Não avaliado |  |  |  |  |
+| C-22 | Sessão com provedor externo | P1 | Não avaliado |  |  |  |  |
+| C-23 | Dado sensível fora da URL | P0 | Não avaliado |  |  |  |  |
+| C-24 | Comparação em tempo constante | P1 | Não avaliado |  |  |  |  |
 
 ## D. Autorização, papéis e multi-tenancy
 
@@ -371,6 +385,9 @@ fica marcada com o motivo.
 | R-08 | DAST no pipeline | P2 | Não avaliado |  |  |  |  |
 | R-09 | Dado nos testes | P1 | Não avaliado |  |  |  |  |
 | R-10 | Achado vira caso | P1 | Não avaliado |  |  |  |  |
+| R-11 | Força bruta, enumeração e código de uso único | P0 | Não avaliado |  |  |  |  |
+| R-12 | Fixação, sequestro e fim de sessão | P1 | Não avaliado |  |  |  |  |
+| R-13 | MFA, passkeys e caminhos alternativos | P1 | Não avaliado |  |  |  |  |
 
 ## S. Integridade de regras e fluxos de negócio
 
