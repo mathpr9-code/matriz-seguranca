@@ -59,7 +59,7 @@ COLUNAS = [
     ("Regra de negócio", "#b45309", "S",
      ["Pular ou reordenar etapa", "Preço ou status vindo do cliente", "Replay de requisição ou webhook",
       "Race condition"],
-     ["Máquina de estados no servidor", "Valor calculado no servidor", "Idempotência", "Transação e rollback"],
+     ["Máquina de estados no servidor", "Valor calculado no servidor", "Idempotência", "Transação e rollback", "Segunda pessoa aprova o alto valor"],
      "Repeater: etapa fora de ordem → recusada · 20 requisições em paralelo (single-packet) → um efeito · webhook 2x → um efeito · tudo conferido no banco"),
     ("Dados", "#d97706", "E · H · P",
      ["SQL Injection", "Vazamento entre tenants", "Função definer ou view que ignora a RLS", "Política anônima por status"],

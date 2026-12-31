@@ -34,15 +34,35 @@ Onde cada risco das listas da OWASP é tratado nesta matriz. Serve para conferir
 | OWASP Top 10:2025 | Seções |
 | --- | --- |
 | A01 Broken Access Control (inclui SSRF) | C, D, E, F (SSRF), Q |
-| A02 Security Misconfiguration | G, I, O |
+| A02 Security Misconfiguration | G, I, O, V |
 | A03 Software Supply Chain Failures | I, B.1, K |
 | A04 Cryptographic Failures | H, B |
 | A05 Injection | F, G, E |
 | A06 Insecure Design | A, S e o canvas do Framework |
 | A07 Authentication Failures | C, U |
 | A08 Software or Data Integrity Failures | I, M, O |
-| A09 Security Logging and Alerting Failures | J |
+| A09 Security Logging and Alerting Failures | J, W |
 | A10 Mishandling of Exceptional Conditions | F (falha fechada), M, e a seção 3.6 do Framework |
+
+| OWASP ASVS 5.0 (capítulo) | Seções |
+| --- | --- |
+| V1 Codificação e sanitização | F, G, E |
+| V2 Validação e lógica de negócio | F, S, I (anti-robô) |
+| V3 Segurança do frontend web | G, F (cookies e CORS em C e F) |
+| V4 API e serviços web | F, D |
+| V5 Arquivos | G (upload), O (importação), E (armazenamento de objetos) |
+| V6 Autenticação | C, W (recuperação pelo suporte, phishing de administrador) |
+| V7 Sessão | C |
+| V8 Autorização | D, E (RLS), Q |
+| V9 Tokens autocontidos | U |
+| V10 OAuth e OIDC | U |
+| V11 Criptografia | H |
+| V12 Comunicação segura | H (TLS em trânsito, certificados), V, N |
+| V13 Configuração | A (comunicações), B (segredos), I (superfície do servidor), V |
+| V14 Proteção de dados | H (classificação, dados sensíveis), F (cache e rastreadores), P |
+| V15 Código e arquitetura seguros | A, I, O, F |
+| V16 Logs e tratamento de erro | J, F (erros) |
+| V17 WebRTC | Não se aplica enquanto a plataforma não tiver áudio ou vídeo em tempo real; registrar com motivo |
 
 | OWASP API Security Top 10:2023 | Seções |
 | --- | --- |
@@ -137,6 +157,8 @@ Em time de uma pessoa, revisor e dono são a mesma pessoa em momentos separados,
 | Fronteiras de confiança | Diagrama marca onde entra dado não confiável e onde cada autorização é aplicada, por seta. | P1 |
 | Suíte de erros | Toda falha de segurança corrigida tem teste automatizado que roda antes de cada publicação. | P1 |
 | Revisão assinada | Cada gate tem revisão de segurança registrada com nome, data e controles conferidos; gate sem revisão não fecha. | P0 |
+| Comunicações e serviços externos | Documento lista toda comunicação da aplicação: cada serviço externo de que depende (provedor de identidade, banco, fila, e-mail, pagamento, IA, CDN), os casos em que o usuário informa um endereço externo que a aplicação vai chamar (webhook de saída, importação por URL), e, por serviço, o limite de conexões simultâneas, o tempo de espera, o que acontece ao atingir o limite e como libera o recurso; a lista alimenta a lista de permissão de saída (seção V) e o modelo de ameaças. Evidência: o documento e a configuração do pool e dos timeouts conferidos com ele. (ASVS 13.1.1 a 13.1.3) | P1 |
+| Componentes de risco e funcionalidade perigosa | Documento destaca as funções caras ou demoradas (relatório, exportação, geração por IA, processamento de arquivo) com o limite que impede esgotar o serviço, as bibliotecas consideradas de risco (desserialização, processamento de imagem e documento, execução de template, acesso a rede) e os pontos do código com funcionalidade perigosa (execução de comando, SQL dinâmico, eval, acesso ao sistema de arquivos); cada ponto tem dono e revisão. Evidência: a lista, e Semgrep ou busca no código confirmando que não há ponto fora dela. (ASVS 15.1.3 a 15.1.5) | P1 |
 
 ## B. Chaves, credenciais e secrets
 
@@ -241,13 +263,18 @@ Nível-alvo: ASVS 5.0 L1 e L2 completos; L3 onde a linha indicar (perfil privile
 
 | Controle | Como verificar / evidência | Prioridade |
 | --- | --- | --- |
-| RBAC/ABAC | Matriz de papel × recurso × ação documentada. | P1 |
+| RBAC/ABAC | Regras de autorização documentadas em três níveis: função (quem pode chamar o quê), objeto (quem pode ver ou alterar qual registro, pelo dono, tenant e atributos do recurso) e campo (quais campos cada papel lê e escreve, inclusive dependendo do estado do registro, como preço depois de aprovado); a matriz de papel × recurso × ação × campo é a fonte do teste automático (controle Teste automático por papel). Evidência: o documento, com data e dono, e a referência a ele em cada endpoint ou Action. (ASVS 8.1.1, 8.1.2) | P1 |
 | Isolamento por tenant | Dois tenants de teste não conseguem consultar nem alterar dados entre si. | P0 |
 | BOLA/IDOR | Modificar IDs/referências em teste não revela objetos de outros usuários. | P0 |
 | BFLA | Usuário comum não executa funções administrativas pela API. | P0 |
 | BOPLA / Mass Assignment | Campos privilegiados não podem ser alterados enviando JSON extra; DTO/allowlist aplicada. | P0 |
 | Negação por padrão | Acesso não explicitamente permitido é negado. | P0 |
 | Revogação de acesso | Usuário desativado/removido perde acesso no prazo esperado. | P1 |
+| Mudança de permissão vale na hora | Troca de papel, saída de tenant, desativação e rebaixamento valem na próxima requisição: a decisão lê a permissão atual no servidor, não a do momento do login; quando a permissão viaja em token autocontido (seção U) e não dá para revogar na hora, o token é curto, a ação sensível reconfere no banco, e ação feita com permissão já retirada gera alerta (seção J). Evidência: teste automatizado que troca o papel e repete a chamada com a mesma sessão ou token; a segunda chamada é negada ou alertada. (ASVS 8.3.2) | P0 |
+| Atributos de contexto na decisão | Quando hora, local, IP, dispositivo ou risco entram em decisão de autenticação ou autorização (bloquear login de país novo, exigir MFA em dispositivo novo, limitar ação fora do horário), o documento diz quais atributos, com que limiares e qual ação (permitir, pedir fator, negar, alertar); a aplicação implementa exatamente isso e nada depende só de IP ou de rede confiável, inclusive no painel administrativo. Evidência: o documento e um teste por regra. (ASVS 8.1.3, 8.1.4, 8.2.4, 8.4.2) | P2 |
+| Permissão do sujeito, não do intermediário | Serviço que atua em nome do usuário (BFF, gateway, worker, agente de IA) decide pelo que o usuário pode, não pelo que a credencial do serviço pode: identidade e tenant do usuário acompanham a chamada interna (token repassado, cabeçalho assinado ou contexto de tenant na transação) e a camada de dados filtra por eles; serviço interno com credencial ampla não é atalho de autorização. Evidência: chamada interna com usuário de outro tenant devolve vazio, mesmo vinda do serviço autorizado. (ASVS 8.3.1, 8.3.3, 8.4.1) | P0 |
+| Teste automático por papel | Para cada endpoint, Action e ferramenta de agente, a suíte chama com cada papel (anônimo, usuário comum, usuário de outro tenant, administrador) e compara com a matriz de autorização; endpoint novo sem caso na suíte barra o merge; resultado guardado como evidência da revisão (seção L). Evidência: relatório da suíte com a cobertura papel × endpoint. (ASVS 8.2.1 a 8.2.3) | P0 |
+
 
 ## E. Banco de dados (Postgres)
 
@@ -365,12 +392,12 @@ Vale para o que a plataforma cifra, assina, deriva ou guarda de sensível, em qu
 | Certificado interno confiável ou fixado | Serviço interno (banco, fila, cache, API entre serviços, agente) apresenta certificado emitido por autoridade pública ou por autoridade interna cuja raiz está instalada no cliente de forma controlada, nunca certificado autoassinado aceito com verificação desligada; fixação (pinning) só em aplicativo móvel, cliente pesado ou serviço → serviço, pela chave pública da autoridade emissora ou intermediária, com chave reserva, nunca pela folha sem plano de rotação, e nunca TOFU; navegador não usa pinning. Evidência: cliente recusa certificado de outra autoridade em staging; configuração da raiz interna documentada. (OWASP Pinning Cheat Sheet, TLS Cheat Sheet) | P1 |
 | Classificação do dado sensível | Todo dado que a plataforma cria ou processa está classificado em níveis de proteção (ao menos público, interno, pessoal e alto impacto), inclusive o que está só codificado (Base64, payload de JWT) e o que a LGPD trata como sensível; cada nível tem requisitos escritos de cifra, integridade, retenção, log, acesso a log, cifra no banco, mascaramento e técnicas de privacidade, e a seção P e as linhas Dados sensíveis, Logs e PII e Retenção e descarte desta seção aplicam esses requisitos; metadado de arquivo enviado pelo usuário (EXIF, autor, localização) removido salvo consentimento. Evidência: tabela de classificação com dono e data no repositório privado da plataforma; amostra de campos conferida contra o que o código faz. (ASVS 14.1.1, 14.1.2, 14.2.4, 14.2.8) | P1 |
 
-## I. Infraestrutura, Cloudflare e cadeia de suprimentos
+## I. Infraestrutura, borda e cadeia de suprimentos
 
 | Controle | Como verificar / evidência | Prioridade |
 | --- | --- | --- |
-| WAF | Regras Cloudflare adequadas e revisadas sem depender delas como único controle. | P1 |
-| Bot protection | Proteção de rotas sensíveis ajustada e testada contra falsos positivos. | P2 |
+| WAF | Regras do WAF da borda (conjunto gerenciado do provedor mais regras próprias para as rotas sensíveis) ativas em modo de bloqueio, revisadas a cada release e com os falsos positivos tratados; o WAF é camada extra, nunca o único controle de injeção, autorização ou limite de taxa. Evidência: configuração exportada e teste da seção R mostrando que o ataque é barrado também com o WAF desligado em staging. | P1 |
+| Anti-robô | Cadastro, login, recuperação, envio de mensagem, criação de conteúdo e qualquer função que gere custo, lixo ou exfiltração têm controle contra automação além do limite de taxa: desafio só quando o comportamento foge do padrão, prova de trabalho ou limite por dispositivo, sem bloquear leitor de tela; testado contra falso positivo em usuário legítimo. Evidência: script que repete a ação cem vezes é barrado; usuário real completa o fluxo sem desafio. (ASVS 2.4.1) | P1 |
 | Rate limiting na borda | Limites aplicados para rotas de login, APIs e operações caras. | P1 |
 | Firewall e portas | Apenas serviços necessários expostos; painéis administrativos protegidos. | P1 |
 | Administração | MFA e menor privilégio em todo provedor usado: hospedagem, DNS e borda, banco, repositório, servidor e painel de deploy. | P0 |
@@ -385,6 +412,11 @@ Vale para o que a plataforma cifra, assina, deriva ou guarda de sensível, em qu
 | Origem do que é publicado | O artefato em produção vem do pipeline, a partir de um commit revisado; ninguém publica da própria máquina. | P1 |
 | Pacotes novos | Dependência nova passa por revisão de origem, manutenção e permissões de instalação antes de entrar. | P1 |
 | Configuração como código | Infraestrutura e configuração de serviços versionadas e verificadas; divergência entre o repositório e o ambiente é detectada. | P2 |
+| Prazo de correção por risco | Documento define em quanto tempo uma dependência, imagem ou serviço com vulnerabilidade conhecida é corrigido conforme a gravidade e a exposição (por exemplo, crítica explorada em produção em dias; alta em semanas; demais no ciclo normal) e em que cadência as bibliotecas são atualizadas mesmo sem vulnerabilidade; alerta de SCA aberto além do prazo bloqueia o release. Evidência: o documento e a idade dos alertas abertos. (ASVS 15.1.1) | P1 |
+| Dependência do repositório esperado | Toda dependência e imagem base vem do registro previsto e mantido (registro oficial da linguagem, registro de contêiner do projeto), com integridade conferida pelo lockfile e, quando o ecossistema permite, por assinatura ou proveniência; nenhum pacote de URL avulsa, fork pessoal ou espelho sem motivo escrito; o SBOM registra a origem de cada componente. Evidência: lockfile sem fonte fora da lista; configuração do gerenciador de pacotes com registro fixo. (ASVS 15.1.2) | P1 |
+| Sem credencial padrão | Nenhum serviço, painel, banco, fila, cache, roteador ou dispositivo da plataforma mantém usuário ou senha de fábrica, chave de exemplo da documentação ou conta de demonstração; a troca faz parte do procedimento de instalação e o teste da seção R tenta as credenciais padrão conhecidas de cada componente. Evidência: lista de componentes com a data em que a credencial padrão foi trocada ou desativada; tentativa de login padrão recusada. (ASVS 13.2.3) | P0 |
+| Superfície do servidor web | Em produção: nenhuma pasta `.git` ou `.svn` acessível nem presente no artefato; modo de depuração desligado em todo componente; listagem de diretório desligada; método `TRACE` desligado; documentação de API interna, painel de métricas e endpoint de saúde detalhado só com autenticação ou fora da internet; cabeçalhos e páginas de erro sem versão de servidor, framework ou linguagem; servidor estático serve só as extensões previstas. Evidência: Gobuster e ZAP baseline (seção R) sem achado; cabeçalhos de resposta conferidos. (ASVS 13.4.1 a 13.4.7) | P1 |
+
 
 ## J. Operação, monitoramento e recuperação
 
@@ -489,6 +521,9 @@ Obrigatória com mais de um serviço, ou em monolito modular com módulo que tra
 | Paginação e limite | Toda listagem tem limite máximo no servidor; não é possível pedir a base inteira em uma chamada. | P1 |
 | Integração em lote | Carga registra origem, volume e resultado; reconciliação detecta divergência. | P2 |
 | Dados de produção fora de produção | Cópias para teste ou análise são anonimizadas e têm dono e prazo de descarte. | P1 |
+| Cache só do tipo esperado | Borda e cache de aplicação guardam só resposta com o tipo de conteúdo esperado para aquele recurso e sem conteúdo dinâmico ou sensível; pedido a arquivo inexistente devolve 404 ou redirecionamento, nunca outro arquivo válido, para impedir enganação de cache (web cache deception); regra de cache por extensão não se aplica a rota autenticada. Evidência: pedido a `/conta/perfil/x.css` não é cacheado nem devolve a página da conta. (ASVS 14.2.5) | P1 |
+| Custo de consulta cara | Relatório, exportação, busca ampla, agregação e consulta com profundidade (GraphQL, filtros compostos) têm limite de custo ou de tempo no servidor, fila quando passam de um limiar, e cota por usuário e tenant; a resposta nunca demora mais que o tempo limite do cliente, para não acumular trabalho órfão. Evidência: consulta propositalmente cara é recusada ou enfileirada, com o limite registrado. (ASVS 15.1.3) | P1 |
+
 
 ## P. LGPD e direitos do titular
 
@@ -574,6 +609,8 @@ Obrigatória antes do primeiro deploy público e a cada mudança de autenticaç�
 | Falha fechada e recuperação | Timeout, callback duplicado, provedor fora do ar ou erro inesperado não libera a próxima etapa nem marca a operação como concluída sem confirmação válida; retries são seguros. | P0 |
 | Auditoria de mudanças de estado | Mudança relevante registra ator, ação, recurso, estado anterior e novo, horário, correlação e origem, sem senha, token ou segredo. | P1 |
 | Testes de invariantes e regressão | Cada regra crítica tem teste automatizado que falha quando a regra é violada; todo achado vira caso permanente na suíte de erros. | P0 para invariantes P0; P1 nos demais |
+| Aprovação por mais de uma pessoa | Fluxo de alto valor (transferência acima de um limite, aprovação de contrato, mudança de dado bancário de recebimento, exclusão em massa, elevação a administrador, acesso a dado classificado) exige aprovação de uma segunda pessoa com identidade própria, nunca a mesma que pediu, e o limite está escrito no inventário de fluxos; a segunda aprovação é verificada no servidor e registrada. Evidência: tentativa de aprovar o próprio pedido ou de pular a segunda aprovação recusada. (ASVS 2.3.5) | P1 |
+| Tempo humano realista | Fluxo em que a velocidade denuncia automação (preencher cadastro longo, concluir compra, votar, responder questionário) tem tempo mínimo entre etapas e entre envios definido e aplicado no servidor; envio abaixo do mínimo é recusado ou passa por desafio, e o evento é registrado (seção J). Evidência: envio em menos de um segundo após abrir o formulário recusado. (ASVS 2.4.2) | P2 |
 
 ### Como testar sem causar impacto real
 
@@ -631,6 +668,10 @@ Os exemplos são ilustrativos: a regra certa vem do processo e do contrato de ca
 | T-15 | Agilidade criptográfica e chaves | P1 | KMS/HSM, chaves mestras e de dados, rotação, backup, recuperação e rewrap planejados e testados. |
 | T-16 | Logs e erros | P1 | Logs úteis para auditoria sem senha, token, cookie ou segredo; mensagem externa genérica. |
 | T-17 | Regressão | P1 | Cada achado com captura sanitizada, build, teste, correção e reteste. |
+| T-18 | Tokens e login federado | P0 | Seção U aplicada: assinatura, `alg`, `iss`, `aud`, `exp` e revogação de JWT; fluxo OAuth/OIDC só com código e PKCE; credencial de máquina com escopo; testes R de forja e de fluxo de login. |
+| T-19 | Redes e protocolos | P0 | Seção V aplicada: inventário de portas conferido por varredura externa, nada em texto claro, SSH e banco fechados, DNS e e-mail do domínio conferidos, origem escondida. |
+| T-20 | Pessoas, contas e continuidade | P0 | Seção W aplicada: fator resistente a phishing em toda conta administrativa, segunda via de cada conta crítica testada, procedimento de recuperação pelo suporte, security.txt, saída de cliente. |
+| T-21 | Detecção e alerta | P1 | Seção J aplicada: catálogo de eventos, regra de alerta por classe de ataque, logs em sistema separado; cada teste das frentes anteriores nomeia o alerta que disparou; ataque sem alerta reprova. |
 
 Ordem sugerida: escopo → arquitetura → autenticação, hash, sessão e rate limit → SQLi, autorização e exposição → XSS, CSRF e lógica de negócio → inventário criptográfico e roadmap PQC → logs, regressão e gate.
 
@@ -814,6 +855,8 @@ Ao final, registrar:
 - [TestSprite](https://www.testsprite.com/) e [documentação do MCP](https://docs.testsprite.com/mcp/getting-started/overview) — fornecedor
 - Resolução CD/ANPD nº 15/2024 — Regulamento de Comunicação de Incidente de Segurança (consultada por resumos; ver nota na seção P)
 - Lei nº 13.709/2018 (LGPD)
+
+Revisão de 31/12/2026 (reescrita, etapa 9): ajustes com referência ao ASVS 5.0 nas seções A (comunicações e serviços externos; componentes de risco e funcionalidade perigosa), D (regras por campo; mudança de permissão vale na hora; atributos de contexto; permissão do sujeito, não do intermediário; teste automático por papel), I (título sem nome de produto; WAF e anti-robô com critério, anti-robô sobe a P1; prazo de correção por risco; dependência do repositório esperado; sem credencial padrão; superfície do servidor web), O (cache só do tipo esperado; custo de consulta cara), S (aprovação por mais de uma pessoa; tempo humano realista) e T (frentes T-18 a T-21: tokens e login federado, redes, pessoas e continuidade, detecção); tabela de cobertura por capítulo do ASVS 5.0 em "Cobertura por referência".
 
 Revisão de 31/12/2026 (reescrita, etapa 8): seção nova W (Pessoas, contas e continuidade), que vale para toda plataforma, com 13 controles: recuperação de conta pelo suporte, phishing de administrador, máquina de quem desenvolve, repositório protegido, ponto único de falha, fornecedor que falha, pagamento sem dado de cartão, canal para reportar falha (security.txt), saída de cliente, consentimento de cookies, dependência sugerida por IA, guarda de registros de acesso (Marco Civil, art. 15, confirmado na fonte oficial) e comunicação de incidente a pessoas; na seção R, um teste de pessoas e contas. Fontes: ASVS 5.0 V6, RFC 9116, Marco Civil, LGPD e Guia de Cookies da ANPD.
 

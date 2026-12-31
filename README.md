@@ -130,6 +130,7 @@ Regra para todos os testes: só no que é meu ou com autorização escrita, em s
 | --- | --- | --- |
 | Duplicidade | A mesma mensagem publicada duas vezes | Um efeito só |
 | Mensagem sem contexto | Mensagem sem tenant ou usuário de origem | Recusada, vai para a fila de mortas e gera alerta |
+| Permissão do usuário, não do serviço | Chamada interna feita pelo worker ou BFF com usuário de outro tenant | Resposta vazia, mesmo com a credencial do serviço |
 | Serviço interno | Varredura de fora e chamada sem token de serviço | Porta fechada para a internet; sem token → 401 |
 | Cache entre tenants | A mesma rota pedida por A e por B | Respostas distintas; chave de cache inclui o tenant |
 | Outbox | Processo derrubado entre gravar o dado e publicar o evento | O evento sai depois; nada se perde |

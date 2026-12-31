@@ -36,7 +36,7 @@ fica marcada com o motivo.
 | F · APIs, entradas e respostas | Sim | Vale para toda plataforma |
 | G · Frontend, navegador e cookies | Sim | Vale para toda plataforma |
 | H · Criptografia e privacidade | Sim | Vale para toda plataforma |
-| I · Infraestrutura, Cloudflare e cadeia de suprimentos | Sim | Vale para toda plataforma |
+| I · Infraestrutura, borda e cadeia de suprimentos | Sim | Vale para toda plataforma |
 | J · Operação, monitoramento e recuperação | Sim | Vale para toda plataforma |
 | K · AI Security (quando houver IA) | <sim / não> | Obrigatória quando a plataforma tem IA |
 | M · Arquitetura assíncrona, filas e jobs | <sim / não> | Obrigatória quando há fila, jobs ou agendador |
@@ -65,6 +65,8 @@ fica marcada com o motivo.
 | A-08 | Fronteiras de confiança | P1 | Não avaliado |  |  |  |  |
 | A-09 | Suíte de erros | P1 | Não avaliado |  |  |  |  |
 | A-10 | Revisão assinada | P0 | Não avaliado |  |  |  |  |
+| A-11 | Comunicações e serviços externos | P1 | Não avaliado |  |  |  |  |
+| A-12 | Componentes de risco e funcionalidade perigosa | P1 | Não avaliado |  |  |  |  |
 
 ## B. Chaves, credenciais e secrets
 
@@ -160,6 +162,10 @@ fica marcada com o motivo.
 | D-05 | BOPLA / Mass Assignment | P0 | Não avaliado |  |  |  |  |
 | D-06 | Negação por padrão | P0 | Não avaliado |  |  |  |  |
 | D-07 | Revogação de acesso | P1 | Não avaliado |  |  |  |  |
+| D-08 | Mudança de permissão vale na hora | P0 | Não avaliado |  |  |  |  |
+| D-09 | Atributos de contexto na decisão | P2 | Não avaliado |  |  |  |  |
+| D-10 | Permissão do sujeito, não do intermediário | P0 | Não avaliado |  |  |  |  |
+| D-11 | Teste automático por papel | P0 | Não avaliado |  |  |  |  |
 
 ## E. Banco de dados (Postgres)
 
@@ -271,12 +277,12 @@ fica marcada com o motivo.
 | H-23 | Certificado interno confiável ou fixado | P1 | Não avaliado |  |  |  |  |
 | H-24 | Classificação do dado sensível | P1 | Não avaliado |  |  |  |  |
 
-## I. Infraestrutura, Cloudflare e cadeia de suprimentos
+## I. Infraestrutura, borda e cadeia de suprimentos
 
 | ID | Controle | Prioridade | Status | Responsável | Evidência | Data | Ação corretiva |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | I-01 | WAF | P1 | Não avaliado |  |  |  |  |
-| I-02 | Bot protection | P2 | Não avaliado |  |  |  |  |
+| I-02 | Anti-robô | P1 | Não avaliado |  |  |  |  |
 | I-03 | Rate limiting na borda | P1 | Não avaliado |  |  |  |  |
 | I-04 | Firewall e portas | P1 | Não avaliado |  |  |  |  |
 | I-05 | Administração | P0 | Não avaliado |  |  |  |  |
@@ -291,6 +297,10 @@ fica marcada com o motivo.
 | I-14 | Origem do que é publicado | P1 | Não avaliado |  |  |  |  |
 | I-15 | Pacotes novos | P1 | Não avaliado |  |  |  |  |
 | I-16 | Configuração como código | P2 | Não avaliado |  |  |  |  |
+| I-17 | Prazo de correção por risco | P1 | Não avaliado |  |  |  |  |
+| I-18 | Dependência do repositório esperado | P1 | Não avaliado |  |  |  |  |
+| I-19 | Sem credencial padrão | P0 | Não avaliado |  |  |  |  |
+| I-20 | Superfície do servidor web | P1 | Não avaliado |  |  |  |  |
 
 ## J. Operação, monitoramento e recuperação
 
@@ -389,6 +399,8 @@ fica marcada com o motivo.
 | O-07 | Paginação e limite | P1 | Não avaliado |  |  |  |  |
 | O-08 | Integração em lote | P2 | Não avaliado |  |  |  |  |
 | O-09 | Dados de produção fora de produção | P1 | Não avaliado |  |  |  |  |
+| O-10 | Cache só do tipo esperado | P1 | Não avaliado |  |  |  |  |
+| O-11 | Custo de consulta cara | P1 | Não avaliado |  |  |  |  |
 
 ## P. LGPD e direitos do titular
 
@@ -464,6 +476,8 @@ fica marcada com o motivo.
 | S-11 | Falha fechada e recuperação | P0 | Não avaliado |  |  |  |  |
 | S-12 | Auditoria de mudanças de estado | P1 | Não avaliado |  |  |  |  |
 | S-13 | Testes de invariantes e regressão | P0 para invariantes P0; P1 nos demais | Não avaliado |  |  |  |  |
+| S-14 | Aprovação por mais de uma pessoa | P1 | Não avaliado |  |  |  |  |
+| S-15 | Tempo humano realista | P2 | Não avaliado |  |  |  |  |
 
 ## U. Tokens, OAuth e identidade federada
 
@@ -549,6 +563,10 @@ fica marcada com o motivo.
 | T-15 | Agilidade criptográfica e chaves | P1 | Não avaliado |  |  |  |  |
 | T-16 | Logs e erros | P1 | Não avaliado |  |  |  |  |
 | T-17 | Regressão | P1 | Não avaliado |  |  |  |  |
+| T-18 | Tokens e login federado | P0 | Não avaliado |  |  |  |  |
+| T-19 | Redes e protocolos | P0 | Não avaliado |  |  |  |  |
+| T-20 | Pessoas, contas e continuidade | P0 | Não avaliado |  |  |  |  |
+| T-21 | Detecção e alerta | P1 | Não avaliado |  |  |  |  |
 
 ## L. Resultado da avaliação
 
