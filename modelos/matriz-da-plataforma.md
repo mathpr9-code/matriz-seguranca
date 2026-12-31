@@ -48,6 +48,7 @@ fica marcada com o motivo.
 | S · Integridade de regras e fluxos de negócio | <sim / não> | Obrigatória quando há fluxo de negócio que muda estado, dinheiro, estoque, reserva, permissão ou aprovação |
 | U · Tokens, OAuth e identidade federada | <sim / não> | Obrigatória quando há JWT, login com provedor externo (OAuth/OIDC), API consumida por terceiro com token, ou a plataforma é provedor de identidade |
 | V · Redes e protocolos | Sim | Vale para toda plataforma |
+| W · Pessoas, contas e continuidade | Sim | Vale para toda plataforma |
 | T · Plano de evolução da revisão | <sim / não> | Primeira revisão ou reavaliação com pendências |
 
 ## A. Governança e desenho seguro
@@ -444,6 +445,7 @@ fica marcada com o motivo.
 | R-21 | Criptografia: hash, cifra e TLS | P0 | Não avaliado |  |  |  |  |
 | R-22 | Detecção: cada teste nomeia seu alerta | P1 | Não avaliado |  |  |  |  |
 | R-23 | Rede e protocolos | P0 | Não avaliado |  |  |  |  |
+| R-24 | Pessoas e contas | P1 | Não avaliado |  |  |  |  |
 
 ## S. Integridade de regras e fluxos de negócio
 
@@ -507,6 +509,24 @@ fica marcada com o motivo.
 | V-12 | Protocolos de rede corporativa | P1 | Não avaliado |  |  |  |  |
 | V-13 | Captura de tráfego em laboratório | P2 | Não avaliado |  |  |  |  |
 | V-14 | Serviço de terceiro na rede | P2 | Não avaliado |  |  |  |  |
+
+## W. Pessoas, contas e continuidade
+
+| ID | Controle | Prioridade | Status | Responsável | Evidência | Data | Ação corretiva |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| W-01 | Recuperação de conta pelo suporte | P0 | Não avaliado |  |  |  |  |
+| W-02 | Phishing de administrador | P0 | Não avaliado |  |  |  |  |
+| W-03 | Máquina de quem desenvolve | P1 | Não avaliado |  |  |  |  |
+| W-04 | Repositório protegido | P1 | Não avaliado |  |  |  |  |
+| W-05 | Ponto único de falha | P0 | Não avaliado |  |  |  |  |
+| W-06 | Fornecedor que falha | P1 | Não avaliado |  |  |  |  |
+| W-07 | Pagamento sem dado de cartão | P0 | Não avaliado |  |  |  |  |
+| W-08 | Canal para reportar falha | P1 | Não avaliado |  |  |  |  |
+| W-09 | Saída de cliente | P1 | Não avaliado |  |  |  |  |
+| W-10 | Consentimento de cookies e rastreadores | P1 | Não avaliado |  |  |  |  |
+| W-11 | Dependência sugerida por IA | P1 | Não avaliado |  |  |  |  |
+| W-12 | Guarda de registros de acesso | P1 | Não avaliado |  |  |  |  |
+| W-13 | Comunicação de incidente a pessoas | P1 | Não avaliado |  |  |  |  |
 
 ## T. Plano de evolução da revisão (se ativada)
 

@@ -30,11 +30,11 @@ A matriz nasceu do trabalho com clientes: cada controle entrou porque um projeto
 A segurança não é uma auditoria antes do deploy. Ela começa no desenho e acompanha cada fase:
 
 1. **Desenhar.** Na Etapa 0 do [Framework de Plataformas](https://github.com/mathpr9-code/framework-plataformas): canvas, fronteiras de confiança, modelo de ameaças e classificação dos dados.
-2. **Ativar as seções.** A a J e V (redes e protocolos) valem sempre. As demais entram pela arquitetura: IA ativa K, fila ativa M, mais de um serviço ativa N, cache ou importação ativa O, dado pessoal ativa P, painel admin ativa Q, deploy público ativa R, fluxo que muda estado ativa S, JWT ou login com provedor externo ativa U. A primeira revisão de uma plataforma, ou uma reavaliação com pendências, ativa T.
+2. **Ativar as seções.** A a J, V (redes e protocolos) e W (pessoas, contas e continuidade) valem sempre. As demais entram pela arquitetura: IA ativa K, fila ativa M, mais de um serviço ativa N, cache ou importação ativa O, dado pessoal ativa P, painel admin ativa Q, deploy público ativa R, fluxo que muda estado ativa S, JWT ou login com provedor externo ativa U. A primeira revisão de uma plataforma, ou uma reavaliação com pendências, ativa T.
 3. **Construir com os P0.** Cada fase traz os controles dela: o banco nasce com RLS, a API nasce negando por padrão, a chave nasce no cofre.
 4. **Provar.** Os testes da seção 3 rodam em staging, com contas e dados fictícios. Cada controle ganha um registro de evidência (seção 7).
 5. **Revisão assinada.** Em sessão separada da construção, sem o agente de código que escreveu o projeto. P0 não conforme bloqueia o release.
-6. **Operar e reavaliar.** Catálogo de eventos de segurança, alerta por classe de ataque (ataque sem alerta reprova), iscas, logs em sistema separado, plano de incidente e nova revisão a cada mudança de permissão, conector, fonte de dados ou operação de escrita.
+6. **Operar e reavaliar.** Pessoas e contas protegidas (fator resistente a phishing em toda conta administrativa, ponto único de falha com segunda via, security.txt, saída de cliente com eliminação conferida), catálogo de eventos de segurança, alerta por classe de ataque (ataque sem alerta reprova), iscas, logs em sistema separado, plano de incidente e nova revisão a cada mudança de permissão, conector, fonte de dados ou operação de escrita.
 
 ## 2. O quadro
 
@@ -215,7 +215,7 @@ Regressão:  caso SEC-D-03-001 na suíte de erros
 
 ```
 AGENTS.md                                 regras para agentes de código (o CLAUDE.md importa)
-matriz-de-seguranca.md                    a matriz completa: seções A a V, controles, prioridades e mapa OWASP
+matriz-de-seguranca.md                    a matriz completa: seções A a W, controles, prioridades e mapa OWASP
 modelos/matriz-da-plataforma.md           a matriz para preencher, com um ID por controle (A-01, D-03, S-07)
 modelos/revisao.md                        a revisão assinada (seção L)
 modelos/evidencia.md                      o registro de evidência (seção 7)

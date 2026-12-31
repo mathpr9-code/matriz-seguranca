@@ -25,7 +25,7 @@ RED = "#b91c1c"
 
 CICLO = [
     ("1 · Desenhar", "Etapa 0: canvas, fronteiras de confiança, modelo de ameaças, classificação de dados"),
-    ("2 · Ativar seções", "A a J e V sempre; K, M, N, O, P, Q, R, S e U conforme a arquitetura; T na primeira revisão ou reavaliação"),
+    ("2 · Ativar seções", "A a J, V e W sempre; K, M, N, O, P, Q, R, S e U conforme a arquitetura; T na primeira revisão ou reavaliação"),
     ("3 · Construir com os P0", "Cada fase traz os controles dela; nada fica para uma auditoria no fim"),
     ("4 · Provar", "Testes ofensivos em staging; evidência sanitizada por controle"),
     ("5 · Revisão assinada", "Sessão separada da construção, no modelo da seção L; P0 não conforme bloqueia o release"),
@@ -82,7 +82,7 @@ COLUNAS = [
 FAIXAS = [
     ("Sempre", INK,
      "A modelo de ameaças e decisões em ADR · B segredos no cofre, nada no frontend nem no Git, teto de gasto por chave · "
-     "B.1 agente de código não lê .env · I cadeia de suprimentos com versões fixas e SBOM · J catálogo de eventos, alerta por classe de ataque, iscas, log em sistema separado e restore testado"),
+     "B.1 agente de código não lê .env · I cadeia de suprimentos com versões fixas e SBOM · J catálogo de eventos, alerta por classe de ataque, iscas, log em sistema separado e restore testado · W passkey em toda conta administrativa, segunda via de cada conta crítica, security.txt, saída de cliente eliminada"),
     ("Criptografia e pós-quântica", "#9f1239",
      "128 bits no mínimo · cifra autenticada, só hash aprovado, CSPRNG com 128 bits · TLS 1.3 por trecho e cliente que valida certificado · inventário criptográfico: algoritmo, finalidade, biblioteca, fornecedor e vida útil do sigilo · "
      "migração por ondas: ML-KEM no acordo de chaves, ML-DSA e SLH-DSA nas assinaturas · agilidade criptográfica e teste de downgrade · "
