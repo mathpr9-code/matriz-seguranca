@@ -34,7 +34,7 @@ A segurança não é uma auditoria antes do deploy. Ela começa no desenho e aco
 3. **Construir com os P0.** Cada fase traz os controles dela: o banco nasce com RLS, a API nasce negando por padrão, a chave nasce no cofre.
 4. **Provar.** Os testes da seção 3 rodam em staging, com contas e dados fictícios. Cada controle ganha um registro de evidência (seção 7).
 5. **Revisão assinada.** Em sessão separada da construção, sem o agente de código que escreveu o projeto. P0 não conforme bloqueia o release.
-6. **Operar e reavaliar.** Logs, alertas, plano de incidente e nova revisão a cada mudança de permissão, conector, fonte de dados ou operação de escrita.
+6. **Operar e reavaliar.** Catálogo de eventos de segurança, alerta por classe de ataque (ataque sem alerta reprova), iscas, logs em sistema separado, plano de incidente e nova revisão a cada mudança de permissão, conector, fonte de dados ou operação de escrita.
 
 ## 2. O quadro
 

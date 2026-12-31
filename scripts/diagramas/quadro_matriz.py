@@ -82,14 +82,14 @@ COLUNAS = [
 FAIXAS = [
     ("Sempre", INK,
      "A modelo de ameaças e decisões em ADR · B segredos no cofre, nada no frontend nem no Git, teto de gasto por chave · "
-     "B.1 agente de código não lê .env · I cadeia de suprimentos com versões fixas e SBOM · J logs de segurança, alertas e restore testado"),
+     "B.1 agente de código não lê .env · I cadeia de suprimentos com versões fixas e SBOM · J catálogo de eventos, alerta por classe de ataque, iscas, log em sistema separado e restore testado"),
     ("Criptografia e pós-quântica", "#9f1239",
      "128 bits no mínimo · cifra autenticada, só hash aprovado, CSPRNG com 128 bits · TLS 1.3 por trecho e cliente que valida certificado · inventário criptográfico: algoritmo, finalidade, biblioteca, fornecedor e vida útil do sigilo · "
      "migração por ondas: ML-KEM no acordo de chaves, ML-DSA e SLH-DSA nas assinaturas · agilidade criptográfica e teste de downgrade · "
      "cada trecho testado à parte: navegador → borda, borda → origin, serviço → serviço"),
     ("Testes ofensivos (R)", "#991b1b",
      "Só no que é seu, com escopo escrito, em staging e com dado fictício · Gobuster: superfície · Burp Suite (Repeater, Intruder, Autorize) e ZAP: sessão, autorização, injeção, corrida · "
-     "sqlmap: SQLi · TestSprite: fluxos, papéis e regras de negócio · promptfoo e garak: IA · todo achado vira teste na suíte de erros antes da correção"),
+     "sqlmap: SQLi · TestSprite: fluxos, papéis e regras de negócio · promptfoo e garak: IA · cada teste nomeia o alerta de J que deve disparar: ataque sem alerta reprova · todo achado vira teste na suíte de erros"),
     ("Pipeline", "#334155",
      "A cada push: gitleaks (segredos, inclusive no histórico) · Semgrep (SAST) · auditoria de dependências e Trivy · SBOM com Syft · "
      "a cada release: ZAP baseline em staging e a suíte de erros inteira · nada publica com a suíte vermelha"),

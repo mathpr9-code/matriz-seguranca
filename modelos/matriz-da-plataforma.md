@@ -296,13 +296,21 @@ fica marcada com o motivo.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | J-01 | Logs de segurança | P1 | Não avaliado |  |  |  |  |
 | J-02 | Alertas | P1 | Não avaliado |  |  |  |  |
-| J-03 | Integridade dos logs | P2 | Não avaliado |  |  |  |  |
+| J-03 | Integridade dos logs | P1 | Não avaliado |  |  |  |  |
 | J-04 | Plano de incidentes | P1 | Não avaliado |  |  |  |  |
 | J-05 | Backup/restore | P1 | Não avaliado |  |  |  |  |
 | J-06 | Atualizações | P1 | Não avaliado |  |  |  |  |
 | J-07 | Revisão periódica | P2 | Não avaliado |  |  |  |  |
 | J-08 | Exercício de incidente | P2 | Não avaliado |  |  |  |  |
 | J-09 | Saúde e dependências | P1 | Não avaliado |  |  |  |  |
+| J-10 | Inventário de logs | P1 | Não avaliado |  |  |  |  |
+| J-11 | Metadados mínimos em todo registro | P1 | Não avaliado |  |  |  |  |
+| J-12 | Relógio sincronizado e hora em UTC | P2 | Não avaliado |  |  |  |  |
+| J-13 | Log em sistema separado | P1 | Não avaliado |  |  |  |  |
+| J-14 | Log injection | P1 | Não avaliado |  |  |  |  |
+| J-15 | Tratador de último recurso | P1 | Não avaliado |  |  |  |  |
+| J-16 | Iscas | P2 | Não avaliado |  |  |  |  |
+| J-17 | Ataque sem alerta reprova | P1 | Não avaliado |  |  |  |  |
 
 ## K. AI Security (quando houver IA)
 
@@ -433,6 +441,7 @@ fica marcada com o motivo.
 | R-19 | Cache, métodos e integrações de entrada | P1 | Não avaliado |  |  |  |  |
 | R-20 | Banco: políticas, funções e armazenamento | P0 | Não avaliado |  |  |  |  |
 | R-21 | Criptografia: hash, cifra e TLS | P0 | Não avaliado |  |  |  |  |
+| R-22 | Detecção: cada teste nomeia seu alerta | P1 | Não avaliado |  |  |  |  |
 
 ## S. Integridade de regras e fluxos de negócio
 
