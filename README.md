@@ -55,6 +55,8 @@ Regra para todos os testes: só no que é meu ou com autorização escrita, em s
 | CSP efetiva | ZAP baseline e console do DevTools | `script-src` sem `unsafe-inline`; violação aparece bloqueada, não só reportada |
 | CSRF | Burp: ação que muda estado reenviada de outra origem, sem token | 403 e estado inalterado no banco |
 | Dado no navegador | DevTools: Network, payload RSC, localStorage e sessionStorage | Nenhuma senha, hash, token de outra sessão ou dado de outro usuário |
+| Headers com valor | ZAP baseline e `curl -I` em rota pública e autenticada | HSTS de 1 ano com subdomínios; CSP com `object-src 'none'`, `base-uri 'none'`, `frame-ancestors`; `nosniff`; `Referrer-Policy`; COOP em HTML |
+| Uploads | Poliglota (imagem com HTML), SVG com script, `.html`, zip bomb, zip slip, arquivo acima do limite | Recusados ou servidos inertes, de origem separada, como download |
 
 ### 3.2 Borda · seções I, G e R
 
@@ -89,6 +91,10 @@ Regra para todos os testes: só no que é meu ou com autorização escrita, em s
 | Server Actions | Requisição com o cabeçalho `Next-Action` chamada direto, sem sessão e com sessão de outro tenant | Negada nos dois casos, mesmo sem botão na tela |
 | SSRF | URL de `169.254.169.254`, `localhost` e rede interna em campo que busca URL | Bloqueada pela lista permitida |
 | Falha fechada | Dependência derrubada ou com timeout forçado | A operação é negada e registrada; nada é liberado |
+| CORS | Burp: `Origin` alheia, `null`, `dominio.com.evil`, subdomínio não listado | Nenhuma recebe `Access-Control-Allow-Origin`; `*` nunca vem com credencial |
+| Limite por conta | Intruder trocando IP e forjando `X-Forwarded-For` | 429 por conta mesmo assim; IP registrado é o real |
+| Outras injeções | Payloads de SSTI, XXE, NoSQL, prototype pollution, HPP, CR/LF, fórmula CSV, `Host` alheio, `?next=//evil` | Tudo inerte; link de reset sai com o domínio certo |
+| WebSocket | Handshake com `Origin` alheia; inscrição em canal de outro tenant | Recusado; negada |
 
 ### 3.5 Regra de negócio · seção S
 

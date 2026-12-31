@@ -187,7 +187,7 @@ fica marcada com o motivo.
 | F-04 | Mass assignment | P0 | Não avaliado |  |  |  |  |
 | F-05 | Resposta minimizada | P1 | Não avaliado |  |  |  |  |
 | F-06 | SQL/command injection | P0 | Não avaliado |  |  |  |  |
-| F-07 | Rate limit e quotas | P1 | Não avaliado |  |  |  |  |
+| F-07 | Rate limit e quotas | P1; P0 em login, cadastro, reset, código de uso único, envio de mensagem e rota cara | Não avaliado |  |  |  |  |
 | F-08 | CORS | P1 | Não avaliado |  |  |  |  |
 | F-09 | Webhooks | P1 | Não avaliado |  |  |  |  |
 | F-10 | Erros | P1 | Não avaliado |  |  |  |  |
@@ -199,6 +199,19 @@ fica marcada com o motivo.
 | F-16 | Versões antigas e endpoints esquecidos | P1 | Não avaliado |  |  |  |  |
 | F-17 | Falha fechada | P0 | Não avaliado |  |  |  |  |
 | F-18 | Desserialização e caminho de arquivo | P1 | Não avaliado |  |  |  |  |
+| F-19 | Redirecionamento aberto | P1 | Não avaliado |  |  |  |  |
+| F-20 | Cabeçalho Host e URL absoluta | P1 | Não avaliado |  |  |  |  |
+| F-21 | Cabeçalhos de intermediário | P1 | Não avaliado |  |  |  |  |
+| F-22 | Outras injeções | P0 | Não avaliado |  |  |  |  |
+| F-23 | Request smuggling e framing HTTP | P2 (P1 com proxy ou balanceador próprio) | Não avaliado |  |  |  |  |
+| F-24 | Métodos HTTP e ação sensível | P1 | Não avaliado |  |  |  |  |
+| F-25 | Tipos e parsers | P2 | Não avaliado |  |  |  |  |
+| F-26 | WebSocket e tempo real | P0 | Não avaliado |  |  |  |  |
+| F-27 | Consultas caras e GraphQL | P1 | Não avaliado |  |  |  |  |
+| F-28 | Abuso de envio | P1 | Não avaliado |  |  |  |  |
+| F-29 | Comunicação de saída | P1 | Não avaliado |  |  |  |  |
+| F-30 | Dado sensível, cache e rastreadores | P1 | Não avaliado |  |  |  |  |
+| F-31 | Resposta não renderiza como página | P1 | Não avaliado |  |  |  |  |
 
 ## G. Frontend, navegador e cookies
 
@@ -212,6 +225,10 @@ fica marcada com o motivo.
 | G-06 | Security headers | P1 | Não avaliado |  |  |  |  |
 | G-07 | HTTPS | P0 | Não avaliado |  |  |  |  |
 | G-08 | Uploads | P1 | Não avaliado |  |  |  |  |
+| G-09 | postMessage, JSONP e XSSI | P2 (P1 com iframe, widget ou integração embutida) | Não avaliado |  |  |  |  |
+| G-10 | Recursos externos e SRI | P1 | Não avaliado |  |  |  |  |
+| G-11 | Hostnames separados | P1 | Não avaliado |  |  |  |  |
+| G-12 | Recursos exigidos do navegador | P3 | Não avaliado |  |  |  |  |
 
 ## H. Criptografia e privacidade
 
@@ -391,6 +408,10 @@ fica marcada com o motivo.
 | R-13 | MFA, passkeys e caminhos alternativos | P1 | Não avaliado |  |  |  |  |
 | R-14 | JWT: forja e confusão | P0 | Não avaliado |  |  |  |  |
 | R-15 | OAuth e OIDC: fluxo de login | P0 | Não avaliado |  |  |  |  |
+| R-16 | CORS e limite de taxa | P0 | Não avaliado |  |  |  |  |
+| R-17 | Injeções além de SQL | P0 | Não avaliado |  |  |  |  |
+| R-18 | Arquivos e tempo real | P1 | Não avaliado |  |  |  |  |
+| R-19 | Cache, métodos e integrações de entrada | P1 | Não avaliado |  |  |  |  |
 
 ## S. Integridade de regras e fluxos de negócio
 
