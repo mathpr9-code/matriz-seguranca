@@ -29,7 +29,7 @@ CICLO = [
     ("3 · Construir com os P0", "Cada fase traz os controles dela; nada fica para uma auditoria no fim"),
     ("4 · Provar", "Testes ofensivos em staging; evidência sanitizada por controle"),
     ("5 · Revisão assinada", "Sessão separada da construção, no modelo da seção L; P0 não conforme bloqueia o release"),
-    ("6 · Operar e reavaliar", "Logs, alertas, incidente e reavaliação a cada mudança de permissão ou dado"),
+    ("6 · Operar e reavaliar", "Catálogo de eventos e alerta por classe de ataque (ataque sem alerta reprova); pessoas e contas; reavaliação a cada mudança de permissão ou dado"),
 ]
 
 # nome, cor, seções, ataques, controles, evidência
@@ -87,6 +87,10 @@ FAIXAS = [
      "128 bits no mínimo · cifra autenticada, só hash aprovado, CSPRNG com 128 bits · TLS 1.3 por trecho e cliente que valida certificado · inventário criptográfico: algoritmo, finalidade, biblioteca, fornecedor e vida útil do sigilo · "
      "migração por ondas: ML-KEM no acordo de chaves, ML-DSA e SLH-DSA nas assinaturas · agilidade criptográfica e teste de downgrade · "
      "cada trecho testado à parte: navegador → borda, borda → origin, serviço → serviço"),
+    ("Pessoas e continuidade (W)", "#6d28d9",
+     "Passkey ou chave física em toda conta administrativa · recuperação de conta só com prova de identidade · segunda via de cada conta crítica, testada por ano · "
+     "máquina de quem desenvolve cifrada e sem segredo de produção · fornecedor que falha: exportação testada · security.txt · saída de cliente com eliminação conferida · "
+     "dado de cartão nunca no servidor · cookies só com consentimento, recusa tão fácil quanto o aceite"),
     ("Testes ofensivos (R)", "#991b1b",
      "Só no que é seu, com escopo escrito, em staging e com dado fictício · Gobuster: superfície · Burp Suite (Repeater, Intruder, Autorize) e ZAP: sessão, autorização, injeção, corrida · "
      "sqlmap: SQLi · TestSprite: fluxos, papéis e regras de negócio · promptfoo e garak: IA · cada teste nomeia o alerta de J que deve disparar: ataque sem alerta reprova · todo achado vira teste na suíte de erros"),
@@ -98,7 +102,7 @@ FAIXAS = [
      "evidencias/ e revisoes/ · copiados de modelos/ num commit fixo · cada controle com ID estável (A-02, D-03, S-04, T-01) · "
      "cada teste com ID SEC-<controle>-<nnn> · nada da plataforma real entra neste repositório público"),
     ("Revisão inicial (T)", "#7c2d12",
-     "T-01 a T-17: escopo, inventário pelo código, Server Actions, senhas, SQLi, exposição em respostas, cookies, rate limit, headers, "
+     "T-01 a T-21: escopo, inventário pelo código, Server Actions, senhas, SQLi, exposição em respostas, cookies, rate limit, headers, "
      "autorização, XSS e CSRF, lógica de negócio, criptografia e pós-quântica, logs, regressão · o visto no DevTools é hipótese a provar, não conformidade"),
     ("Prioridade", "#c2410c",
      "P0 bloqueia a publicação · P1 corrigido antes do release ou mitigação aceita por escrito · P2 plano com responsável e prazo · P3 melhoria contextual"),
@@ -109,7 +113,7 @@ FAIXAS = [
      "Revisão em sessão separada da construção, com nome, data e versão · cada P0 conferido com evidência · P1 pendentes com prazo · "
      "riscos aceitos registrados com quem aprovou (seção L)"),
     ("Cobertura", "#1e40af",
-     "OWASP Top 10:2025 · API Security Top 10:2023 · LLM Top 10 2026 · Agentic Top 10 2026 · MCP Top 10 · ASVS · WSTG · "
+     "ASVS 5.0 com L1 e L2 completos e L3 por risco · WSTG · OWASP Top 10:2025 · API Security Top 10:2023 · LLM Top 10 2026 · Agentic Top 10 2026 · MCP Top 10 · "
      "NIST FIPS 203, 204 e 205 · LGPD e Resolução CD/ANPD nº 15/2024"),
 ]
 
@@ -124,7 +128,7 @@ def chip(x, y, label, color):
 
 # ---------- título ----------
 b.text(X0, 16, "Matriz de Segurança — como aplico em cada plataforma", 28, INK, bold=True)
-b.text(X0, 57, "A arquitetura escolhida ativa as seções. Cada controle tem como verificar, evidência e prioridade. "
+b.text(X0, 57, "A arquitetura escolhida ativa as seções. 381 controles em 24 seções, cada um com critério, evidência e prioridade, conferidos contra o ASVS 5.0. "
        "Nada vai para produção sem a revisão assinada. Versão de 31/12/2026", 15, MUTED)
 
 # ---------- ciclo ----------

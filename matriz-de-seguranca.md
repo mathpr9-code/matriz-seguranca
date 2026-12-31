@@ -131,6 +131,22 @@ Estado da verificação em 12/11/2026:
 
 Para auditoria formal, os PDFs da OWASP GenAI e o texto do DOU devem ser abertos manualmente; os links estão nas referências.
 
+## O que não se aplica, e por quê
+
+Cinquenta e um requisitos do ASVS 5.0 ficam fora desta Matriz por decisão, não por esquecimento (mapa em `docs/mapa-cobertura-asvs-wstg.md`, seções 6 e 8). Cada plataforma repete a decisão na própria matriz, com a condição que faria o requisito entrar.
+
+| Grupo do ASVS | Requisitos | Por que não se aplica | Entra quando |
+| --- | --- | --- | --- |
+| WebRTC (V17) | 17.1.1, 17.1.2, 17.2.1 a 17.2.8, 17.3.1, 17.3.2 | A plataforma não tem áudio nem vídeo em tempo real | Houver chamada, reunião ou streaming entre navegadores |
+| Provedor de identidade OAuth/OIDC (V10.4, V10.6, V10.7) | 10.4.1 a 10.4.16, 10.6.1, 10.6.2, 10.7.1 a 10.7.3 | São exigências de quem emite os tokens; com provedor contratado, viram conferência de configuração (seção U, Provedor) | A plataforma for o servidor de autorização |
+| Injeções em tecnologias ausentes (V1) | 1.2.6 (LDAP), 1.2.7 (XPath), 1.2.8 (LaTeX), 1.3.8 (JNDI), 1.3.9 (memcache), 1.3.10 (format string) | A pilha não usa essas tecnologias | A dependência entrar: então a linha Outras injeções (F) ganha o caso |
+| Memória não gerenciada (V1.4) | 1.4.1 a 1.4.3 | Linguagens com memória gerenciada (TypeScript, Python, Go, Java) | Houver código em C, C++ ou Rust com `unsafe` |
+| Tecnologia de cliente obsoleta (V3.7) | 3.7.1 | Sem Flash, applet ou ActiveX | Nunca; registrar como fechado |
+| Autenticadores próprios (V6.5, V6.6, V6.7) | 6.5.7 (biometria), 6.6.4 (push), 6.7.1 e 6.7.2 (autenticador criptográfico próprio) | A plataforma usa passkey, TOTP e provedor; não implementa biometria nem autenticador próprio | Implementar fator próprio |
+| SAML (V6.8) | 6.8.3 | Login federado só por OIDC | Cliente exigir SAML |
+| Cifra de memória (V11.7) | 11.7.1 | Fora do alcance em nuvem gerenciada; depende do provedor | Houver requisito contratual e provedor com computação confidencial |
+| Concorrência de baixo nível (V15.4) | 15.4.1, 15.4.3 | Sem código multithread próprio; a concorrência de negócio está na seção S | Houver worker com threads compartilhando estado |
+
 ## Quem revisa
 
 A matriz só vale com um nome e uma data. Em cada projeto:
@@ -855,6 +871,8 @@ Ao final, registrar:
 - [TestSprite](https://www.testsprite.com/) e [documentação do MCP](https://docs.testsprite.com/mcp/getting-started/overview) — fornecedor
 - Resolução CD/ANPD nº 15/2024 — Regulamento de Comunicação de Incidente de Segurança (consultada por resumos; ver nota na seção P)
 - Lei nº 13.709/2018 (LGPD)
+
+Revisão de 31/12/2026 (reescrita, etapa 10, fechamento): seção "O que não se aplica, e por quê" com os 51 requisitos do ASVS 5.0 fora da Matriz, agrupados, com motivo e condição de entrada; conferência final do mapa de cobertura (`docs/mapa-cobertura-asvs-wstg.md`, seção 8): dos 238 requisitos marcados como Falta ou Parcial em 29/12, 229 resolvidos com linha e critério e 9 justificados como L3 fora do nível-alvo, com a condição que os faz entrar; quadro refeito com as seções novas. A reescrita começou em 29/12/2026 (mapa e decisão) e terminou em 31/12/2026, em dez etapas; a Matriz passou de 246 para 381 controles, com os IDs antigos preservados.
 
 Revisão de 31/12/2026 (reescrita, etapa 9): ajustes com referência ao ASVS 5.0 nas seções A (comunicações e serviços externos; componentes de risco e funcionalidade perigosa), D (regras por campo; mudança de permissão vale na hora; atributos de contexto; permissão do sujeito, não do intermediário; teste automático por papel), I (título sem nome de produto; WAF e anti-robô com critério, anti-robô sobe a P1; prazo de correção por risco; dependência do repositório esperado; sem credencial padrão; superfície do servidor web), O (cache só do tipo esperado; custo de consulta cara), S (aprovação por mais de uma pessoa; tempo humano realista) e T (frentes T-18 a T-21: tokens e login federado, redes, pessoas e continuidade, detecção); tabela de cobertura por capítulo do ASVS 5.0 em "Cobertura por referência".
 
