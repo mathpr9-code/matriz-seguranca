@@ -25,6 +25,7 @@ As seções A a J valem para toda plataforma. As demais são ligadas pela arquit
 | Deploy público, ou mudança de autenticação, API, domínio ou storage | R |
 | Fluxo de negócio com mudança de estado, impacto financeiro, operacional, de acesso, estoque, reserva ou aprovação | S |
 | Primeira revisão de uma plataforma, ou reavaliação com pendências | T |
+| Token autocontido (JWT), login com provedor externo (OAuth/OIDC), API consumida por terceiro com token, ou a plataforma é provedor de identidade | U |
 
 ## Cobertura por referência
 
@@ -38,7 +39,7 @@ Onde cada risco das listas da OWASP é tratado nesta matriz. Serve para conferir
 | A04 Cryptographic Failures | H, B |
 | A05 Injection | F, G, E |
 | A06 Insecure Design | A, S e o canvas do Framework |
-| A07 Authentication Failures | C |
+| A07 Authentication Failures | C, U |
 | A08 Software or Data Integrity Failures | I, M, O |
 | A09 Security Logging and Alerting Failures | J |
 | A10 Mishandling of Exceptional Conditions | F (falha fechada), M, e a seção 3.6 do Framework |
@@ -46,7 +47,7 @@ Onde cada risco das listas da OWASP é tratado nesta matriz. Serve para conferir
 | OWASP API Security Top 10:2023 | Seções |
 | --- | --- |
 | API1 Broken Object Level Authorization | D |
-| API2 Broken Authentication | C |
+| API2 Broken Authentication | C, U |
 | API3 Broken Object Property Level Authorization | D, F |
 | API4 Unrestricted Resource Consumption | F, K, M |
 | API5 Broken Function Level Authorization | D, Q |
@@ -79,7 +80,7 @@ A edição 2026 substitui a 2025 que esta matriz mapeava até 11/11/2026. A orde
 | MCP04 Software Supply Chain Attacks and Dependency Tampering | I, K |
 | MCP05 Command Injection and Execution | K (execução de código gerado), F |
 | MCP06 Prompt Injection via Contextual Payloads | K (prompt injection) |
-| MCP07 Insufficient Authentication and Authorization | C, D, N |
+| MCP07 Insufficient Authentication and Authorization | C, D, N, U |
 | MCP08 Lack of Audit and Telemetry | J |
 | MCP09 Shadow MCP Servers | K (cadeia de suprimentos), A (inventário) |
 | MCP10 Context Injection and Over-Sharing | K (memória e base de conhecimento), O (cache por tenant) |
@@ -488,6 +489,8 @@ Obrigatória antes do primeiro deploy público e a cada mudança de autenticaç�
 | Força bruta, enumeração e código de uso único | Burp Intruder em conta fictícia: login, cadastro, reset e reenvio de confirmação devolvem a mesma mensagem, o mesmo código HTTP e tempo parecido para conta que existe e que não existe; o bloqueio é por conta e por IP e não trava a conta alheia de forma permanente; código de 6 dígitos reusado, vencido (10 minutos) ou de outro pedido é recusado, e o limite de tentativas dispara muito antes de 1% do espaço. Cada bloqueio tem registro e alerta correspondente na seção J. | P0 |
 | Fixação, sequestro e fim de sessão | Proxy de interceptação: o token anterior ao login não vale depois dele; cookie copiado para outro navegador deixa de valer após logout, expiração ociosa, expiração absoluta e troca de senha na sessão original; conta desativada perde a sessão na hora; limite de sessões simultâneas respeitado; nenhum token em URL, localStorage ou sessionStorage. | P1 |
 | MFA, passkeys e caminhos alternativos | Rota privilegiada chamada sem o segundo fator é negada; reset de senha em conta com MFA pede o fator; passkey registrada e usada no login, com o fallback não mais fraco que o exigido; cada caminho de autenticação documentado (API, aplicativo, link mágico, provedor externo) aplica o mesmo limite de tentativas e a mesma força que o login principal. | P1 |
+| JWT: forja e confusão | Proxy e jwt_tool ou equivalente, em staging: `alg` `none`; assinatura RS trocada por HS com a chave pública como segredo; `kid` com travessia de caminho e injeção SQL; `jku` e `jwk` apontando para chave do testador; payload alterado sem reassinar; token vencido e com `nbf` futuro; `aud` e `iss` de outro serviço; ID Token enviado à API; segredo HMAC atacado por dicionário (hashcat). Todos recusados, e cada recusa registrada em J. | P0 |
+| OAuth e OIDC: fluxo de login | Proxy em staging: resposta sem `state`, com `state` de outra sessão ou reusado; código de autorização reusado (revoga os tokens emitidos); `redirect_uri` com subdomínio, caminho ou parâmetro a mais; PKCE `plain` ou sem `code_verifier`; ID Token com `aud` de outro cliente, `nonce` diferente ou `iss` de outro provedor; refresh token reusado (família revogada); token de acesso nunca em fragmento de URL; vínculo de conta por e-mail sem reautenticação. Tudo recusado. | P0 |
 
 ## S. Integridade de regras e fluxos de negócio
 
@@ -583,6 +586,55 @@ Ordem sugerida: escopo → arquitetura → autenticação, hash, sessão e rate 
 - Gerenciador de senhas pessoal não é evidência de como a aplicação guarda as senhas dos usuários.
 - Sem código, configuração ou teste revisado, o item fica Não avaliado.
 
+## U. Tokens, OAuth e identidade federada
+
+**Quando se aplica:** a plataforma emite ou valida token autocontido (JWT ou equivalente), oferece login com provedor externo (OAuth 2.0 ou OpenID Connect), expõe API consumida por terceiro com token, ou é ela mesma o provedor de identidade. Sessão de navegador comum continua na seção C, com cookie opaco. Nível-alvo: ASVS 5.0 L1 e L2; L3 onde a linha indicar. Fontes: ASVS 5.0 capítulos V9 e V10, OWASP JSON Web Token Cheat Sheet e OAuth 2.0 Cheat Sheet, consultados em 31/12/2026; o que depende de algoritmo é reconferido na cheat sheet na data da revisão.
+
+### U.1 Tokens autocontidos (JWT)
+
+| Controle | Como verificar / evidência | Prioridade |
+| --- | --- | --- |
+| Quando usar JWT | Sessão de navegador usa cookie de sessão opaco (seção C). JWT só com necessidade de arquitetura registrada em ADR (token de acesso OAuth, chamada entre serviços, API consumida por terceiro), porque revogação, logout e mudança de papel exigem estado no servidor de qualquer forma. (OWASP JWT Cheat Sheet, "Not using JWTs") | P1 |
+| Assinatura antes do conteúdo | Toda validação verifica a assinatura ou o MAC antes de ler qualquer claim; token sem assinatura ou com assinatura inválida é recusado e registrado em J. Evidência: teste com payload alterado sem reassinar. (ASVS 9.1.1, 6.8.2) | P0 |
+| Lista fechada de algoritmos | Algoritmos permitidos definidos por emissor e por chave, em configuração, não lidos do token; `none` recusado; simétrico e assimétrico não convivem no mesmo contexto (confusão de chave: chave pública usada como segredo HMAC). Segredo HMAC vem de CSPRNG com o tamanho da saída (256 bits para HS256), nunca senha ou frase; RSA com módulo de 2048 bits ou mais. A escolha do algoritmo segue a JWT Cheat Sheet da OWASP na data da revisão, que em 31/12/2026 já coloca ES256 e EdDSA no plano de migração pós-quântica (seção H). (ASVS 9.1.2) | P0 |
+| Chave só de fonte pré-configurada | `jku`, `x5u`, `jwk` e `x5c` nunca são fonte de confiança; a chave de verificação vem do JWKS do emissor configurado (escolhido pelo `iss`), e `kid` só seleciona dentro desse conjunto, validado antes de qualquer consulta a banco ou arquivo (injeção e travessia). Busca de chave por `kid` na união de vários emissores é proibida (confusão de emissor). (ASVS 9.1.3; OWASP JWT Cheat Sheet) | P0 |
+| Validade do token | `exp` e `nbf` conferidos, com tolerância de relógio pequena e documentada; `iat` presente; token de acesso com vida curta, em minutos, não em horas ou dias, com o valor documentado por tipo de token e perfil. Evidência: token vencido e token com `nbf` futuro recusados. (ASVS 9.2.1) | P1 |
+| Tipo, finalidade, emissor e audiência | `typ` conferido e usado: só token de acesso decide autorização, só ID Token prova autenticação, logout token só encerra sessão; `iss` igual ao valor configurado; `aud` conferido contra a lista do serviço; emissor que assina para audiências diferentes com a mesma chave restringe a audiência em cada token. Evidência: ID Token enviado à API e token de outra API recusados. (ASVS 9.2.2, 9.2.3, 9.2.4) | P0 |
+| Conteúdo do token | JWT assinado é legível por qualquer um que o tenha: nenhum segredo, senha, dado pessoal além do identificador nem dado de negócio sensível no payload; o que for sensível vai em JWE ou fica fora do token. Evidência: decodificar o token em staging e listar as claims. (OWASP JWT Cheat Sheet) | P1 |
+| Rotação de chave e revogação | Chave de assinatura com `kid`, rotação periódica e em incidente, com período de convivência entre a antiga e a nova; chave privada no cofre (seção B). Revogação antes do `exp` possível e usada em logout, troca de senha, desativação de conta e mudança de papel: lista de revogados, lista de status ou data de corte por usuário. Mudança de permissão vale em no máximo a vida do token de acesso. Evidência: token emitido antes do logout recusado depois dele. (ASVS 7.4.1; OWASP JWT Cheat Sheet, revogação) | P1 |
+| Transporte e guarda do token | Token vai no cabeçalho `Authorization: Bearer`, nunca em URL; no navegador, token de acesso e refresh token ficam no backend (padrão BFF) ou em cookie `__Host-` com `HttpOnly`, nunca em localStorage, sessionStorage ou variável global; token não aparece em log, trace, analytics nem mensagem de erro. (ASVS 10.1.1; seção C) | P0 |
+| Refresh token | Fora do navegador (BFF), ou em cookie `HttpOnly` com `Path` restrito ao endpoint de renovação; expiração absoluta mesmo com renovação deslizante; rotação a cada uso com detecção de reuso: refresh token já usado que aparece de novo revoga a família inteira e gera alerta em J; revogável pelo usuário na tela de sessões (seção C) e pelo administrador; preso ao cliente (DPoP ou mTLS) em L3. Evidência: refresh reusado → 401 e sessões da família encerradas. (ASVS 10.4.5, 10.4.8, 10.4.9) | P0 |
+
+### U.2 Login com provedor externo (a plataforma como cliente OAuth 2.0 / OIDC)
+
+| Controle | Como verificar / evidência | Prioridade |
+| --- | --- | --- |
+| Fluxo permitido | Só Authorization Code com PKCE `S256` (`plain` recusado), para cliente público e confidencial; Implicit (`response_type=token`) e Resource Owner Password nunca; `state` imprevisível e `nonce` do OIDC gerados por CSPRNG, presos à sessão do navegador que iniciou o fluxo, válidos uma vez; código, `state` e ID Token aceitos só se vierem da transação iniciada por essa sessão. Evidência: resposta com `state` ausente, de outra sessão ou reusado é recusada. (ASVS 10.1.2, 10.2.1; RFC 9700 via OAuth 2.0 Cheat Sheet) | P0 |
+| Validação do ID Token | Assinatura; `iss` exatamente igual ao emissor configurado; `aud` igual ao `client_id`; `exp`; `nonce` igual ao enviado; metadados do provedor (discovery) recusados se o campo `issuer` não bater com a URL configurada. Usuário identificado por `iss` + `sub`, nunca por e-mail ou nome; e-mail é atributo, usado só se `email_verified` for verdadeiro. Evidência: ID Token com `aud` de outro cliente, `nonce` diferente ou `iss` de outro provedor recusado. (ASVS 10.5.1 a 10.5.4, 6.8.1) | P0 |
+| Vários provedores e vínculo de conta | Com mais de um provedor, cada fluxo guarda qual provedor iniciou e confere o `iss` na resposta (ataque de mistura). Conta externa não é vinculada automaticamente a conta existente pelo e-mail: vínculo exige reautenticação da conta existente, para que um provedor não tome a conta criada por outro. (ASVS 10.2.2, 6.8.1) | P1 |
+| Escopos e tokens do provedor | Cliente pede só os escopos necessários, cada um documentado com o motivo; token de acesso recebido do provedor para agir em nome do usuário (agenda, arquivos, e-mail) é guardado cifrado, com acesso mínimo, apagável pelo usuário e nunca devolvido pela API (regras de chave fornecida pelo cliente, seção B). (ASVS 10.2.3) | P1 |
+| URL de retorno | `redirect_uri` registrada no provedor com URL exata e HTTPS, sem curinga, sem subdomínio aberto e sem parâmetro variável; a página de retorno não redireciona para destino vindo da URL (redirecionamento aberto, seção F). Evidência: `redirect_uri` com subdomínio, caminho ou parâmetro a mais é recusada pelo provedor. (ASVS 10.4.1, conferida como cliente) | P1 |
+| Força, recência e logout federado | Quando a operação exige fator ou autenticação recente, o cliente confere `acr`, `amr` e `auth_time` no ID Token, ou presume o mínimo por escrito e exige o próprio fator. Logout por back-channel validado: `typ` igual a `logout+jwt`, claim `events` correta, sem `nonce`, vida curta; logout na aplicação não deixa o usuário logado sem saber. (ASVS 6.8.4, 10.5.5) | P1 |
+
+### U.3 API como servidor de recursos e credenciais de máquina
+
+| Controle | Como verificar / evidência | Prioridade |
+| --- | --- | --- |
+| Token destinado à API | A API aceita só token cuja audiência (`aud`, ou resposta de introspecção) a inclui; a decisão de autorização usa `sub`, `scope`, `authorization_details` e os papéis do próprio backend (seção D), nunca só a presença de um token válido; usuário identificado por `iss` + `sub`; força e recência conferidas quando a operação exige. Evidência: token de outro cliente ou de outra API → 401; token sem o escopo → 403. (ASVS 10.3.1 a 10.3.4) | P0 |
+| Token preso ao remetente | Em L3 (administrador, dinheiro, dado sensível), token de acesso vinculado ao cliente por DPoP (RFC 9449) ou mTLS (RFC 8705), e a API confere o vínculo a cada requisição. Nos demais níveis, o risco de token roubado é mitigado pela vida curta e pelo refresh rotativo, com a decisão registrada. (ASVS 10.3.5; OAuth 2.0 Cheat Sheet, Token Replay Prevention) | P2 (P1 em L3) |
+| Credencial de máquina | Chamada serviço-a-serviço, chave de API de parceiro e segredo de webhook usam token dinâmico (client credentials) ou chave com escopo, dono, validade e rotação (seção B); nunca chave fixa como sessão de usuário; comparação em tempo constante; revogação testada; cliente confidencial autenticado no back-channel com `private_key_jwt` ou mTLS em L3. (ASVS 7.2.2, 10.4.10, 10.4.16) | P1 |
+
+### U.4 Provedor de identidade (exigências do servidor de autorização)
+
+Valem como controle quando a plataforma é o servidor de autorização. Quando o provedor é contratado, viram conferência da configuração dele, registrada com nome do provedor e data; o que o provedor não expõe fica "não se aplica, com motivo".
+
+| Controle | Como verificar / evidência | Prioridade |
+| --- | --- | --- |
+| Código, redirecionamento e grants | `redirect_uri` validada por comparação exata contra lista por cliente; código de autorização de uso único (segundo uso recusa e revoga os tokens já emitidos) e com vida de até 10 minutos (1 minuto em L3); cada cliente só usa os grants de que precisa, com Implicit e Password desligados; PKCE obrigatório com `S256`, `plain` recusado e `code_verifier` exigido no pedido de token; `response_mode` e `response_type` restritos ao que o cliente precisa, PAR em L3. (ASVS 10.4.1 a 10.4.4, 10.4.6, 10.4.12, 10.4.13, 10.6.1) | P0 quando a plataforma é o provedor; P1 como conferência |
+| Refresh, clientes, escopos e consentimento | Refresh token com rotação e detecção de reuso, ou preso ao remetente, com expiração absoluta e revogável pelo usuário na interface; cliente confidencial autenticado no back-channel; escopos atribuídos por cliente ao mínimo; consentimento explícito por pedido, com informação clara do que é concedido, revisável e revogável pelo usuário; registro dinâmico de cliente só com validação dos metadados e aviso ao usuário; logout forçado por terceiro mitigado (`id_token_hint` ou confirmação). (ASVS 10.4.5, 10.4.7 a 10.4.11, 10.4.14 a 10.4.16, 10.6.2, 10.7.1 a 10.7.3) | P0 quando a plataforma é o provedor; P1 como conferência |
+
+**Não se aplica, com motivo:** SAML (ASVS 6.8.3) e WebRTC não entram nesta Matriz; quando uma plataforma usar SAML, a asserção segue as mesmas regras de assinatura, audiência e uso único acima, e a linha é aberta na matriz dela.
+
 ## L. Resultado da avaliação
 
 Ao final, registrar:
@@ -614,6 +666,9 @@ Ao final, registrar:
 - [OWASP ASVS 5.0 — V6 Authentication](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x15-V6-Authentication.md) e [V7 Session Management](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x16-V7-Session-Management.md) — requisitos citados na seção C
 - [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) — bloqueio por conta, enumeração, comparação em tempo constante
 - [OWASP Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) — entropia do token, prefixo `__Host-`, tempo ocioso e absoluto
+- [OWASP ASVS 5.0 — V9 Self-contained Tokens](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x18-V9-Self-contained-Tokens.md) e [V10 OAuth and OIDC](https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x19-V10-OAuth-and-OIDC.md) — requisitos citados na seção U
+- [OWASP JSON Web Token Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html) — algoritmos, confusão de chave e de emissor, revogação
+- [OWASP OAuth 2.0 Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html) — PKCE, Implicit proibido, DPoP e mTLS; [RFC 9700 (OAuth 2.0 Security Best Current Practice)](https://www.rfc-editor.org/rfc/rfc9700.html)
 - [OWASP Forgot Password Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) e [Multifactor Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html)
 - [OWASP Web Security Testing Guide](https://wstg.owasp.org/)
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)
@@ -633,6 +688,8 @@ Ao final, registrar:
 - [TestSprite](https://www.testsprite.com/) e [documentação do MCP](https://docs.testsprite.com/mcp/getting-started/overview) — fornecedor
 - Resolução CD/ANPD nº 15/2024 — Regulamento de Comunicação de Incidente de Segurança (consultada por resumos; ver nota na seção P)
 - Lei nº 13.709/2018 (LGPD)
+
+Revisão de 31/12/2026 (reescrita, etapa 2): seção nova U, tokens, OAuth e identidade federada, com 21 controles em quatro blocos (tokens autocontidos, plataforma como cliente OAuth/OIDC, API como servidor de recursos e credenciais de máquina, exigências do provedor de identidade), a partir do ASVS 5.0 V9 e V10 e das cheat sheets de JWT e OAuth 2.0 da OWASP; ativação pela arquitetura; na seção R, dois testes (forja de JWT, fluxo OAuth/OIDC); A07, API2 e MCP07 passam a apontar também para U.
 
 Revisão de 31/12/2026 (reescrita, etapa 1): seção C reescrita contra o ASVS 5.0 V6 e V7; seis linhas ganharam critério verificável (caminhos de autenticação, MFA obrigatório para perfil privilegiado, atributos do cookie, tempos de sessão, proteção de tentativas em P0, lista de operações com reautenticação) e catorze controles novos, C-11 a C-24 (política de senha, senha vazada, troca de credencial, recuperação, código de uso único, fatores fracos, conta padrão, verificação no cadastro, token de sessão, encerramento de sessões, sessões simultâneas, provedor externo, dado fora da URL, comparação em tempo constante); na seção R, três testes de autenticação e sessão.
 

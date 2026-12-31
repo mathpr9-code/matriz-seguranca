@@ -28,6 +28,7 @@ QUANDO = {
     "Q": "há painel administrativo ou acesso de suporte",
     "R": "há deploy público, ou mudança de autenticação, API, domínio ou storage",
     "S": "há fluxo de negócio que muda estado, dinheiro, estoque, reserva, permissão ou aprovação",
+    "U": "há JWT, login com provedor externo (OAuth/OIDC), API consumida por terceiro com token, ou a plataforma é provedor de identidade",
 }
 
 TITULO = re.compile(r"^## ([A-Z](?:\.1)?)\. (.+)$")

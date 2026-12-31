@@ -38,7 +38,7 @@ Todo commit deste repositório sai com a identidade do Matheus:
 
 | Assunto | Arquivo |
 | --- | --- |
-| A matriz completa: seções A a T, controles, prioridades, cobertura OWASP e ANPD | `matriz-de-seguranca.md` |
+| A matriz completa: seções A a U, controles, prioridades, cobertura OWASP e ANPD | `matriz-de-seguranca.md` |
 | Modelo da matriz preenchida, que cada plataforma copia para `docs/seguranca/matriz.md` | `modelos/matriz-da-plataforma.md` |
 | Modelo da revisão assinada (seção L) | `modelos/revisao.md` |
 | Modelo do registro de evidência | `modelos/evidencia.md` |

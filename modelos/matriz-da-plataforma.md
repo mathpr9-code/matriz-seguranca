@@ -46,6 +46,7 @@ fica marcada com o motivo.
 | Q · Acesso administrativo, suporte e operação privilegiada | <sim / não> | Obrigatória quando há painel administrativo ou acesso de suporte |
 | R · Testes ofensivos internos | <sim / não> | Obrigatória quando há deploy público, ou mudança de autenticação, API, domínio ou storage |
 | S · Integridade de regras e fluxos de negócio | <sim / não> | Obrigatória quando há fluxo de negócio que muda estado, dinheiro, estoque, reserva, permissão ou aprovação |
+| U · Tokens, OAuth e identidade federada | <sim / não> | Obrigatória quando há JWT, login com provedor externo (OAuth/OIDC), API consumida por terceiro com token, ou a plataforma é provedor de identidade |
 | T · Plano de evolução da revisão | <sim / não> | Primeira revisão ou reavaliação com pendências |
 
 ## A. Governança e desenho seguro
@@ -388,6 +389,8 @@ fica marcada com o motivo.
 | R-11 | Força bruta, enumeração e código de uso único | P0 | Não avaliado |  |  |  |  |
 | R-12 | Fixação, sequestro e fim de sessão | P1 | Não avaliado |  |  |  |  |
 | R-13 | MFA, passkeys e caminhos alternativos | P1 | Não avaliado |  |  |  |  |
+| R-14 | JWT: forja e confusão | P0 | Não avaliado |  |  |  |  |
+| R-15 | OAuth e OIDC: fluxo de login | P0 | Não avaliado |  |  |  |  |
 
 ## S. Integridade de regras e fluxos de negócio
 
@@ -406,6 +409,32 @@ fica marcada com o motivo.
 | S-11 | Falha fechada e recuperação | P0 | Não avaliado |  |  |  |  |
 | S-12 | Auditoria de mudanças de estado | P1 | Não avaliado |  |  |  |  |
 | S-13 | Testes de invariantes e regressão | P0 para invariantes P0; P1 nos demais | Não avaliado |  |  |  |  |
+
+## U. Tokens, OAuth e identidade federada
+
+| ID | Controle | Prioridade | Status | Responsável | Evidência | Data | Ação corretiva |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| U-01 | Quando usar JWT | P1 | Não avaliado |  |  |  |  |
+| U-02 | Assinatura antes do conteúdo | P0 | Não avaliado |  |  |  |  |
+| U-03 | Lista fechada de algoritmos | P0 | Não avaliado |  |  |  |  |
+| U-04 | Chave só de fonte pré-configurada | P0 | Não avaliado |  |  |  |  |
+| U-05 | Validade do token | P1 | Não avaliado |  |  |  |  |
+| U-06 | Tipo, finalidade, emissor e audiência | P0 | Não avaliado |  |  |  |  |
+| U-07 | Conteúdo do token | P1 | Não avaliado |  |  |  |  |
+| U-08 | Rotação de chave e revogação | P1 | Não avaliado |  |  |  |  |
+| U-09 | Transporte e guarda do token | P0 | Não avaliado |  |  |  |  |
+| U-10 | Refresh token | P0 | Não avaliado |  |  |  |  |
+| U-11 | Fluxo permitido | P0 | Não avaliado |  |  |  |  |
+| U-12 | Validação do ID Token | P0 | Não avaliado |  |  |  |  |
+| U-13 | Vários provedores e vínculo de conta | P1 | Não avaliado |  |  |  |  |
+| U-14 | Escopos e tokens do provedor | P1 | Não avaliado |  |  |  |  |
+| U-15 | URL de retorno | P1 | Não avaliado |  |  |  |  |
+| U-16 | Força, recência e logout federado | P1 | Não avaliado |  |  |  |  |
+| U-17 | Token destinado à API | P0 | Não avaliado |  |  |  |  |
+| U-18 | Token preso ao remetente | P2 (P1 em L3) | Não avaliado |  |  |  |  |
+| U-19 | Credencial de máquina | P1 | Não avaliado |  |  |  |  |
+| U-20 | Código, redirecionamento e grants | P0 quando a plataforma é o provedor; P1 como conferência | Não avaliado |  |  |  |  |
+| U-21 | Refresh, clientes, escopos e consentimento | P0 quando a plataforma é o provedor; P1 como conferência | Não avaliado |  |  |  |  |
 
 ## T. Plano de evolução da revisão (se ativada)
 

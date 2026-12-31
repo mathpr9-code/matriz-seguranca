@@ -30,7 +30,7 @@ A matriz nasceu do trabalho com clientes: cada controle entrou porque um projeto
 A segurança não é uma auditoria antes do deploy. Ela começa no desenho e acompanha cada fase:
 
 1. **Desenhar.** Na Etapa 0 do [Framework de Plataformas](https://github.com/mathpr9-code/framework-plataformas): canvas, fronteiras de confiança, modelo de ameaças e classificação dos dados.
-2. **Ativar as seções.** A a J valem sempre. As demais entram pela arquitetura: IA ativa K, fila ativa M, mais de um serviço ativa N, cache ou importação ativa O, dado pessoal ativa P, painel admin ativa Q, deploy público ativa R, fluxo que muda estado ativa S. A primeira revisão de uma plataforma, ou uma reavaliação com pendências, ativa T.
+2. **Ativar as seções.** A a J valem sempre. As demais entram pela arquitetura: IA ativa K, fila ativa M, mais de um serviço ativa N, cache ou importação ativa O, dado pessoal ativa P, painel admin ativa Q, deploy público ativa R, fluxo que muda estado ativa S, JWT ou login com provedor externo ativa U. A primeira revisão de uma plataforma, ou uma reavaliação com pendências, ativa T.
 3. **Construir com os P0.** Cada fase traz os controles dela: o banco nasce com RLS, a API nasce negando por padrão, a chave nasce no cofre.
 4. **Provar.** Os testes da seção 3 rodam em staging, com contas e dados fictícios. Cada controle ganha um registro de evidência (seção 7).
 5. **Revisão assinada.** Em sessão separada da construção, sem o agente de código que escreveu o projeto. P0 não conforme bloqueia o release.
@@ -66,7 +66,7 @@ Regra para todos os testes: só no que é meu ou com autorização escrita, em s
 | Limite de taxa | Burp Intruder no login e nas rotas caras | 429 depois do limite, aplicado por conta e por IP |
 | TLS e acordo de chaves | `openssl s_client` (OpenSSL 3.5+) por trecho e aba Security do DevTools | Versão, grupo negociado, cifra e assinatura do certificado registrados por trecho (seção 5) |
 
-### 3.3 Identidade · seções C e Q
+### 3.3 Identidade · seções C, U e Q
 
 | Teste | Ferramenta | Passa quando |
 | --- | --- | --- |
@@ -76,6 +76,8 @@ Regra para todos os testes: só no que é meu ou com autorização escrita, em s
 | Força bruta e enumeração | Burp Intruder em conta de teste, no login, cadastro, reset e reenvio de confirmação | Bloqueio por conta e por IP aplicado no servidor, sem travar conta alheia; mesma mensagem, mesmo código HTTP e tempo parecido para conta que existe e que não existe |
 | Código de uso único | Repeater no código de 6 dígitos: reuso, após 10 minutos, de outro pedido; Intruder no espaço de códigos | Os três recusados; limite de tentativas dispara antes de 1% do espaço |
 | MFA, reset e painel admin | Rota administrativa sem o segundo fator; reset de senha em conta com MFA | Negada; o reset pede o fator; acesso de suporte exige motivo e fica no log |
+| JWT | jwt_tool ou Burp (JWT Editor): `alg` `none`, RS trocado por HS com a chave pública, `kid` e `jku` manipulados, payload alterado, token vencido, `aud` de outra API, ID Token na API | Tudo → 401; segredo HMAC não cai por dicionário |
+| OAuth / OIDC | Burp no fluxo de login: `state` ausente ou alheio, código reusado, `redirect_uri` alterada, PKCE `plain`, ID Token com `nonce` ou `aud` errados, refresh reusado | Tudo recusado; o refresh reusado derruba a família de tokens; nenhum token em fragmento de URL |
 
 ### 3.4 API e Server Actions · seções F e D
 
@@ -199,7 +201,7 @@ Regressão:  caso SEC-D-03-001 na suíte de erros
 
 ```
 AGENTS.md                                 regras para agentes de código (o CLAUDE.md importa)
-matriz-de-seguranca.md                    a matriz completa: seções A a T, controles, prioridades e mapa OWASP
+matriz-de-seguranca.md                    a matriz completa: seções A a U, controles, prioridades e mapa OWASP
 modelos/matriz-da-plataforma.md           a matriz para preencher, com um ID por controle (A-01, D-03, S-07)
 modelos/revisao.md                        a revisão assinada (seção L)
 modelos/evidencia.md                      o registro de evidência (seção 7)
