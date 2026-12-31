@@ -112,8 +112,10 @@ Regra para todos os testes: só no que é meu ou com autorização escrita, em s
 | --- | --- | --- |
 | SQL Injection | sqlmap em staging nos parâmetros de entrada e Semgrep para SQL concatenado | Nenhum parâmetro injetável; zero concatenação de entrada em SQL |
 | RLS por operação | pgTAP com as claims do tenant A e do B, em SELECT, INSERT, UPDATE e DELETE | Zero linhas alheias lidas ou escritas |
-| Tabela esquecida | Advisors de segurança do Supabase | Nenhuma tabela exposta sem RLS; nenhuma função `SECURITY DEFINER` sem revisão |
-| Privilégio do banco | Revisão dos roles | A aplicação não conecta com superuser nem com quem ignora RLS |
+| Tabela esquecida | Catálogo (`pg_class.relrowsecurity`) e, se houver, o painel de recomendações do provedor | Nenhuma tabela com dado de usuário sem RLS; cada função `SECURITY DEFINER` e view sem `security_invoker` com revisor e data |
+| Privilégio do banco | `pg_roles` dos papéis da aplicação; tentativa de `SET ROLE` e de criar objeto em `public` | Sem superuser, `BYPASSRLS` ou `CREATEROLE`; tentativas negadas |
+| Anônimo e tempo real | Enumeração de IDs sem sessão; `INSERT` anônimo com coluna privilegiada; inscrição no canal de outro tenant | Nada devolvido, nada gravado, nenhum evento alheio |
+| Conexão ao banco | Conexão sem TLS e com `sslmode=require`; varredura da porta do banco a partir da internet | Recusadas; porta fechada |
 | Eliminação (LGPD) | Pedido de exclusão de um titular de teste | Dado removido do banco, storage, cache, índice de busca e vetores |
 
 ### 3.7 Assíncrono e serviços · seções M, N e O

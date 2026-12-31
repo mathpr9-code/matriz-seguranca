@@ -32,7 +32,7 @@ fica marcada com o motivo.
 | B.1 · Agentes de desenvolvimento e acesso a arquivos locais | Sim | Vale para toda plataforma |
 | C · Identidade, autenticação e sessão | Sim | Vale para toda plataforma |
 | D · Autorização, papéis e multi-tenancy | Sim | Vale para toda plataforma |
-| E · Banco de dados e Supabase | Sim | Vale para toda plataforma |
+| E · Banco de dados (Postgres) | Sim | Vale para toda plataforma |
 | F · APIs, entradas e respostas | Sim | Vale para toda plataforma |
 | G · Frontend, navegador e cookies | Sim | Vale para toda plataforma |
 | H · Criptografia e privacidade | Sim | Vale para toda plataforma |
@@ -159,7 +159,7 @@ fica marcada com o motivo.
 | D-06 | Negação por padrão | P0 | Não avaliado |  |  |  |  |
 | D-07 | Revogação de acesso | P1 | Não avaliado |  |  |  |  |
 
-## E. Banco de dados e Supabase
+## E. Banco de dados (Postgres)
 
 | ID | Controle | Prioridade | Status | Responsável | Evidência | Data | Ação corretiva |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -168,7 +168,7 @@ fica marcada com o motivo.
 | E-03 | USING / WITH CHECK | P0 | Não avaliado |  |  |  |  |
 | E-04 | Roles e grants | P1 | Não avaliado |  |  |  |  |
 | E-05 | RPC, views e funções | P0 | Não avaliado |  |  |  |  |
-| E-06 | Storage | P1 | Não avaliado |  |  |  |  |
+| E-06 | Armazenamento de objetos | P1 | Não avaliado |  |  |  |  |
 | E-07 | Consultas | P0 | Não avaliado |  |  |  |  |
 | E-08 | Backup e restore | P1 | Não avaliado |  |  |  |  |
 | E-09 | Contexto de tenant com pool | P0 | Não avaliado |  |  |  |  |
@@ -176,6 +176,16 @@ fica marcada com o motivo.
 | E-11 | Limites de consulta | P1 | Não avaliado |  |  |  |  |
 | E-12 | Migrações | P1 | Não avaliado |  |  |  |  |
 | E-13 | Recuperação em ponto no tempo | P2 | Não avaliado |  |  |  |  |
+| E-14 | Conexão só com TLS verificado | P0 | Não avaliado |  |  |  |  |
+| E-15 | Quem conecta de onde | P0 | Não avaliado |  |  |  |  |
+| E-16 | Schema `public` e privilégios | P1 | Não avaliado |  |  |  |  |
+| E-17 | Identidade da sessão nas políticas | P0 | Não avaliado |  |  |  |  |
+| E-18 | Política anônima e papel padrão | P0 | Não avaliado |  |  |  |  |
+| E-19 | Tempo real segue a RLS | P0 | Não avaliado |  |  |  |  |
+| E-20 | Extensões | P1 | Não avaliado |  |  |  |  |
+| E-21 | Auditoria do banco | P1 | Não avaliado |  |  |  |  |
+| E-22 | Migrações reproduzem o banco | P1 | Não avaliado |  |  |  |  |
+| E-23 | Dado sensível no banco | P1 | Não avaliado |  |  |  |  |
 
 ## F. APIs, entradas e respostas
 
@@ -412,6 +422,7 @@ fica marcada com o motivo.
 | R-17 | Injeções além de SQL | P0 | Não avaliado |  |  |  |  |
 | R-18 | Arquivos e tempo real | P1 | Não avaliado |  |  |  |  |
 | R-19 | Cache, métodos e integrações de entrada | P1 | Não avaliado |  |  |  |  |
+| R-20 | Banco: políticas, funções e armazenamento | P0 | Não avaliado |  |  |  |  |
 
 ## S. Integridade de regras e fluxos de negócio
 
