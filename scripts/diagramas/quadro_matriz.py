@@ -29,7 +29,7 @@ CICLO = [
     ("3 · Construir com os P0", "Cada fase traz os controles dela; nada fica para uma auditoria no fim"),
     ("4 · Provar", "Testes ofensivos em staging; evidência sanitizada por controle"),
     ("5 · Revisão assinada", "Sessão separada da construção, no modelo da seção L; P0 não conforme bloqueia o release"),
-    ("6 · Operar e reavaliar", "Catálogo de eventos e alerta por classe de ataque (ataque sem alerta reprova); pessoas e contas; reavaliação a cada mudança de permissão ou dado"),
+    ("6 · Operar e reavaliar", "Catálogo de eventos e alerta por classe de ataque; pessoas e contas; reavaliação a cada mudança de permissão ou dado"),
 ]
 
 # nome, cor, seções, ataques, controles, evidência
