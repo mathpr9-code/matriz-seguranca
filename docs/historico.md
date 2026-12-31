@@ -5,3 +5,4 @@
 - 31/12/2026: etapa 2 da reescrita: seção nova U (tokens, OAuth e identidade federada), 21 controles, ativação pela arquitetura, dois testes na seção R, modelo, quadro e README regenerados.
 - 31/12/2026: etapa 3 da reescrita: seções F e G reescritas contra o ASVS 5.0 (V1 a V5, V13 a V15), 13 controles novos em F e 4 em G, quatro testes na seção R, modelo, quadro e README regenerados.
 - 31/12/2026: etapa 4 da reescrita: seção E vira "Banco de dados (Postgres)", genérica, com provedor em nota; seis linhas com critério, dez controles novos (E-14 a E-23), um teste na seção R; modelo, quadro e README regenerados.
+- 31/12/2026: etapa 5 da reescrita: seção H com cinco linhas reescritas (TLS, hash de senha como regra única com parâmetros da OWASP, dados sensíveis, repouso, chaves), nove controles novos (H-16 a H-24), um teste na seção R; modelo, quadro e README regenerados.

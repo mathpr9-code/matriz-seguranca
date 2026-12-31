@@ -116,6 +116,9 @@ Regra para todos os testes: só no que é meu ou com autorização escrita, em s
 | Privilégio do banco | `pg_roles` dos papéis da aplicação; tentativa de `SET ROLE` e de criar objeto em `public` | Sem superuser, `BYPASSRLS` ou `CREATEROLE`; tentativas negadas |
 | Anônimo e tempo real | Enumeração de IDs sem sessão; `INSERT` anônimo com coluna privilegiada; inscrição no canal de outro tenant | Nada devolvido, nada gravado, nenhum evento alheio |
 | Conexão ao banco | Conexão sem TLS e com `sslmode=require`; varredura da porta do banco a partir da internet | Recusadas; porta fechada |
+| Hash de senha | Coluna de senha no banco de staging; login com hash legado | Só Argon2id, scrypt, bcrypt ou PBKDF2 nos mínimos da OWASP; hash legado migra no login |
+| Cifra e aleatoriedade | Semgrep por `md5`, `sha1`, ECB, `Math.random`, nonce fixo e verificação de TLS desligada; dump do banco e do backup | Zero achados sem justificativa; nenhum campo da lista de dados sensíveis em claro |
+| TLS do cliente | Certificado de outra autoridade e TLS 1.1 oferecidos a cada cliente (driver de banco, SDK, webhook de saída) | Todos recusam |
 | Eliminação (LGPD) | Pedido de exclusão de um titular de teste | Dado removido do banco, storage, cache, índice de busca e vetores |
 
 ### 3.7 Assíncrono e serviços · seções M, N e O

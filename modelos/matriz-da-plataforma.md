@@ -259,6 +259,15 @@ fica marcada com o motivo.
 | H-13 | Assinaturas e autenticação pós-quânticas | P2 (P1 quando a autenticidade precisa resistir a adversário quântico futuro) | Não avaliado |  |  |  |  |
 | H-14 | Criptografia em repouso e proteção de chaves | P1 | Não avaliado |  |  |  |  |
 | H-15 | Agilidade criptográfica e proteção contra downgrade | P1 | Não avaliado |  |  |  |  |
+| H-16 | Mínimo de 128 bits de segurança | P1 | Não avaliado |  |  |  |  |
+| H-17 | Cifra autenticada, sem ECB nem padding fraco | P0 | Não avaliado |  |  |  |  |
+| H-18 | Só hash aprovado | P0 | Não avaliado |  |  |  |  |
+| H-19 | Valor não adivinhável | P0 | Não avaliado |  |  |  |  |
+| H-20 | Derivação de chave a partir de senha | P1 | Não avaliado |  |  |  |  |
+| H-21 | Falha criptográfica sem vazar | P1 | Não avaliado |  |  |  |  |
+| H-22 | Certificados: emissão, renovação e revogação | P1 | Não avaliado |  |  |  |  |
+| H-23 | Certificado interno confiável ou fixado | P1 | Não avaliado |  |  |  |  |
+| H-24 | Classificação do dado sensível | P1 | Não avaliado |  |  |  |  |
 
 ## I. Infraestrutura, Cloudflare e cadeia de suprimentos
 
@@ -423,6 +432,7 @@ fica marcada com o motivo.
 | R-18 | Arquivos e tempo real | P1 | Não avaliado |  |  |  |  |
 | R-19 | Cache, métodos e integrações de entrada | P1 | Não avaliado |  |  |  |  |
 | R-20 | Banco: políticas, funções e armazenamento | P0 | Não avaliado |  |  |  |  |
+| R-21 | Criptografia: hash, cifra e TLS | P0 | Não avaliado |  |  |  |  |
 
 ## S. Integridade de regras e fluxos de negócio
 

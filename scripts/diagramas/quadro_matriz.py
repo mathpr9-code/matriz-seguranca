@@ -64,7 +64,7 @@ COLUNAS = [
     ("Dados", "#d97706", "E · H · P",
      ["SQL Injection", "Vazamento entre tenants", "Função definer ou view que ignora a RLS", "Política anônima por status"],
      ["Consulta parametrizada", "RLS habilitada e forçada, testada por tabela no pipeline", "Definer com search_path fixo; view security_invoker",
-      "Papel da app sem BYPASSRLS; TLS verify-full; pg_hba só hostssl", "Criptografia em repouso e chaves no KMS; retenção por tipo de dado"],
+      "Papel da app sem BYPASSRLS; TLS verify-full; pg_hba só hostssl", "Argon2id nos mínimos da OWASP; AES-GCM com chave no KMS; dump não revela campo sensível"],
      "sqlmap em staging + Semgrep: zero concatenação · pgTAP: RLS por operação com 2 tenants · catálogo sem tabela sem RLS · IDs sem sessão → nada · canal de outro tenant → nenhum evento · CBOM preenchido"),
     ("Assíncrono e serviços", "#059669", "M · N · O",
      ["Job sem contexto de tenant", "Mensagem forjada ou duplicada", "Serviço interno exposto",
@@ -84,7 +84,7 @@ FAIXAS = [
      "A modelo de ameaças e decisões em ADR · B segredos no cofre, nada no frontend nem no Git, teto de gasto por chave · "
      "B.1 agente de código não lê .env · I cadeia de suprimentos com versões fixas e SBOM · J logs de segurança, alertas e restore testado"),
     ("Criptografia e pós-quântica", "#9f1239",
-     "Inventário criptográfico por trecho: algoritmo, finalidade, biblioteca, fornecedor e vida útil do sigilo · "
+     "128 bits no mínimo · cifra autenticada, só hash aprovado, CSPRNG com 128 bits · TLS 1.3 por trecho e cliente que valida certificado · inventário criptográfico: algoritmo, finalidade, biblioteca, fornecedor e vida útil do sigilo · "
      "migração por ondas: ML-KEM no acordo de chaves, ML-DSA e SLH-DSA nas assinaturas · agilidade criptográfica e teste de downgrade · "
      "cada trecho testado à parte: navegador → borda, borda → origin, serviço → serviço"),
     ("Testes ofensivos (R)", "#991b1b",
